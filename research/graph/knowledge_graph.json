@@ -1,0 +1,827 @@
+{
+  "schema_version": "1.0",
+  "repo": "matlowai/h3-audio-explorations",
+  "generated_date": "2026-12-14",
+  "description": "Typed causal, mechanistic, and intervention knowledge graph for MiniMax-H3 audio quality, control, separation, and fine-tuning. Distinguishes verified local empirical measurements (status=verified_local), external author-reported claims (status=external_reported), and untested proposed hypotheses (status=hypothesis).",
+  "node_types": ["evidence", "failure_mode", "mechanism", "hypothesis"],
+  "edge_types": [
+    "CAUSES",
+    "EXPLAINS",
+    "MITIGATES",
+    "CONFLICTS_WITH",
+    "SYNERGIZES_WITH",
+    "ENABLES",
+    "UNIFIES",
+    "GATED_BY",
+    "BOUNDS"
+  ],
+  "nodes": [
+    {
+      "id": "E01",
+      "type": "evidence",
+      "layer": "distillation",
+      "status": "verified_local",
+      "label": "pi-H3 Audio CKA Cliff (B36-B49)",
+      "summary": "Audio CKA stays 0.95-1.00 through B00-B32, plunges to 0.59 across B36-B49 (aud_relL2=0.91 at B47); kvfp4s error also peaks at B47 (1.01e-1). Independently echoed by Fizgig B34-49 audio training zone.",
+      "source": "results/2026-12_mech_interp/atlas_summary.json"
+    },
+    {
+      "id": "E02",
+      "type": "evidence",
+      "layer": "attention_cache",
+      "status": "verified_local",
+      "label": "Exp D Bimodal V->A Causality (B00-04, B25-34; B45-49=0.014)",
+      "summary": "Swapping video tokens per 5-block window shifts audio velocity bimodally at B00-04 (0.3154) and B25-29 (0.2097) / B30-34 (0.1796), collapsing to 0.0141 in B45-49. +/-5 lat shift moves audio impacts by 0.45-0.70s.",
+      "source": "results/2026-12_platos_key_and_part2/exp_d_audio_xray_timeshift.json"
+    },
+    {
+      "id": "E03",
+      "type": "evidence",
+      "layer": "attention_cache",
+      "status": "verified_local",
+      "label": "Cross-Lab Sync Heads & Shared Hub B23.H50",
+      "summary": "N=4 consensus r=0.926 (A<-V) and r=0.880 (V<-A). 4 of top 5 A<-V heads (B18.H02, B28.H27, B36.H54, B23.H50) and 2 V<-A heads (B22.H22, B32.H16) independently match fblissjr; B23.H50 is the sole shared bidirectional hub in both labs (p<1e-9).",
+      "source": "research/synthesis/SYNC_HEAD_CROSS_VALIDATION.md"
+    },
+    {
+      "id": "E04",
+      "type": "evidence",
+      "layer": "distillation",
+      "status": "verified_local",
+      "label": "BaseTail46 SFX Gate Paradox",
+      "summary": "Swapping B46-49 to Base during pi-H3 2st boosted speech/music harmonicity but wrecked broadband action_blade_rain (AB_PQ 6.68->5.17, PraatHNR -0.02->-7.85 dB). Light polish without BaseTail46 preserved SFX (PQ 6.52, HNR -0.33 dB).",
+      "source": "results/2026-12_mech_interp/results_h3_sfx_gate.json"
+    },
+    {
+      "id": "E05",
+      "type": "evidence",
+      "layer": "distillation",
+      "status": "verified_local",
+      "label": "Exp 6 Modality-Skewed AdaLN & Late Rank-1 Collapse",
+      "summary": "Across 8 H3 Turbo LoRAs, B28-49 collapses to PR 1.00-1.02 (99.8% Rank-1) and locks onto AdaLN strictly video (0.45-0.54) > text (0.33-0.42) > audio (0.21-0.29).",
+      "source": "results/2026-12_detangle_adaln_and_ltx25/exp6_h3_weight_mi.json"
+    },
+    {
+      "id": "E06",
+      "type": "evidence",
+      "layer": "attention_cache",
+      "status": "verified_local",
+      "label": "Stereo Polarity Split (Pika Mono vs Sol/SLA Stereo Rip)",
+      "summary": "N=20 Oracle: Pika 6st collapses stereo into mono (StCorrM 0.926 vs Base 0.783) with CombPk 4.22. Conversely, Sol sinks=OFF rips stereo apart (StCorrM 0.742->0.609, p<0.0001) and SLA prot_aud=F drops StCorrM 0.89->0.62 and spikes Harsh -8.7->+13.1.",
+      "source": "results/2026-12_oracle_and_sync/results_gpu0_oracle.json"
+    },
+    {
+      "id": "E07",
+      "type": "evidence",
+      "layer": "codec",
+      "status": "verified_local",
+      "label": "Independent L/R DAC+BigVGAN VAE, 20ms Edge & 40Hz Clicks",
+      "summary": "H3 AudioVAE (32kHz stereo, stride 800 = 40Hz) encodes L and R independently with shared weights, packed as 2*A separate tokens (~400 vs ~16k video). Exhibits +10 to +17 dB noise-floor step at t~20ms and 40Hz stride click lattice (Base 1.141, pi-H3 1.191, Pika 1.288).",
+      "source": "docs/ARCHITECTURE_AND_MECHANISMS.md"
+    },
+    {
+      "id": "E08",
+      "type": "evidence",
+      "layer": "distillation",
+      "status": "verified_local",
+      "label": "Aug 9 Turbo Strength Sweep (0.5 Beats 0.8 on Audio)",
+      "summary": "32x32 LightX2V sweep vs Base 25st: 5st@0.5 kept midrange at -1.4 dB (upper -0.2 dB), while 4st@0.8 scooped midrange -4.1 dB (upper +1.5 dB) and 7-8st collapsed midrange -8 to -10 dB.",
+      "source": "docs/EXPERIMENT_CATALOG.md"
+    },
+    {
+      "id": "E09",
+      "type": "evidence",
+      "layer": "ode_schedule",
+      "status": "verified_local",
+      "label": "N=20 Post-Video Audio Polish & Spark 20% Free Speedup",
+      "summary": "PostBase20 (d=0.65) cut pi-H3 2st F0Jit 16.38c->10.51c (p<0.0001), lifted HNR +1.23 dB (p=0.0056), killed Pika CombPk 4.22->3.47 (p=0.004) and mono collapse (-0.096, p=0.0001). Spark 20% is a free 1.82x Base speedup (NS vs Dense, p=0.26-0.93).",
+      "source": "results/2026-12_oracle_and_sync/results_gpu0_oracle.json"
+    },
+    {
+      "id": "E10",
+      "type": "evidence",
+      "layer": "ode_schedule",
+      "status": "verified_local",
+      "label": "Shift-Audio 3.0 Low-Step Cliff (0.50->0.0 / 0.75->0.0)",
+      "summary": "Dual-clock ModelSamplingAV (shift_v=12, shift_a=3) leaves 4-step audio jumping straight from sigma_a=0.500 to 0.0 (and 2-step from 0.750 to 0.0), skipping the entire [0.45->0.05] formant/transient/phase regime.",
+      "source": "docs/ARCHITECTURE_AND_MECHANISMS.md"
+    },
+    {
+      "id": "E11",
+      "type": "evidence",
+      "layer": "attention_cache",
+      "status": "verified_local",
+      "label": "Aggressive Video Cache Kills Audio First (LiteCa FE6/N4)",
+      "summary": "Part-2 720p bakeoff: LiteCa FE8/N5 preserved audio (1.91-2.30x), while FE6/N4 crashed Katana HNR +2.7->-3.0 dB. Independently echoed by MiniMax-H3-Swift audio cache veto (lip-sync 0.664->0.783).",
+      "source": "results/2026-12_platos_key_and_part2/part2_accel_benchmark_results.json"
+    },
+    {
+      "id": "E12",
+      "type": "evidence",
+      "layer": "conditioning",
+      "status": "verified_local",
+      "label": "Exp 84 Binary 0/1 Mask Contract vs Fractional Runes",
+      "summary": "Passing fractional noise masks into H3 internal denoise_mask_conds paints golden runes / corrupts semantic conditioning; strictly binary {0,1} NestedTensor sets clean tokens to t=0.999 safely.",
+      "source": "docs/ARCHITECTURE_AND_MECHANISMS.md"
+    },
+    {
+      "id": "E13",
+      "type": "evidence",
+      "layer": "conditioning",
+      "status": "verified_local",
+      "label": "Exp A cProjCos (10/10) & B30-35 Reverse Q-Former (3.92x R^2)",
+      "summary": "Plain MSE fails as prompt judge (4/10), whereas conditional velocity cosine cProjCos hits 10/10 orig_vs_blank and 9/10 orig_vs_irrel. B30-35 txt_readout acts as a zero-training reverse Q-Former (3.92x VAE R^2).",
+      "source": "notes/2026-12_platos_key_and_accel/MORNING_REPORT_2026-12-14.md"
+    },
+    {
+      "id": "E14",
+      "type": "evidence",
+      "layer": "distillation",
+      "status": "verified_local",
+      "label": "DeTangle Zero-Hook LoRAs (<500KB, 53.6x Silencing) & LTX-2.5 Audio Dial",
+      "summary": "Exp 10 compiled 463KB zero-hook H3 Kohya LoRAs with 53.6x silencing; Exp 29A/51B proved redirection not negation; Exp 43/44 achieved a 3.52 dB locked-seed audio-only dial on LTX-2.5 B36/40/44 with DINO 1.52 visual drift.",
+      "source": "results/2026-12_detangle_adaln_and_ltx25/exp44_ltx25_2d_audio_summary.json"
+    },
+    {
+      "id": "E15",
+      "type": "evidence",
+      "layer": "conditioning",
+      "status": "verified_local",
+      "label": "Village Zero TTS (#1 WER, 0.957 ECAPA) & Ref Collapse Modes",
+      "summary": "H3 ref2va 30st (32x32) ranked #1 lowest high-WER failure rate (4/72 >0.25) and #1 voice self-consistency (0.957). However undeclared refs -> noise, voice_timbre_and_performance -> 0.06s collapse, and duration >5s spikes babble.",
+      "source": "results/2026-09_village_zero_tts/metrics.csv"
+    },
+    {
+      "id": "E16",
+      "type": "evidence",
+      "layer": "conditioning",
+      "status": "external_reported",
+      "label": "AcademiaSD Audio-Only LoRA Video Collapse & Issue #95 Leakage",
+      "summary": "External reports: AcademiaSD 69-clip audio-only LoRA improved voice spectral distance (0.412->0.343) but destroyed video/prompt adherence unless video anchors were added; also documented ignored refs when text encoder isn't informed. Issue #95 reports unsolicited/repeated reference dialogue.",
+      "source": "https://github.com/AcademiaSD/AcademiaSD_LoRAlab-MiniMax-H3"
+    },
+    {
+      "id": "F01",
+      "type": "failure_mode",
+      "layer": "distillation",
+      "status": "verified_local",
+      "label": "F0 Pitch Wobble & Thin HNR (pi-H3 2st)",
+      "summary": "Sustained vocals/music lose pitch stability (F0Jit 16.38c vs Base 8.10c) and harmonicity (PraatHNR 3.09 vs 5.90 dB)."
+    },
+    {
+      "id": "F02",
+      "type": "failure_mode",
+      "layer": "distillation",
+      "status": "verified_local",
+      "label": "Metallic Comb-Ringing & HF Shimmer (Pika / Turbo)",
+      "summary": "Periodic spectral comb peaks (Pika CombPk 4.22 vs Base 3.41), metallic vocal grain, and high-frequency shimmer."
+    },
+    {
+      "id": "F03",
+      "type": "failure_mode",
+      "layer": "attention_cache",
+      "status": "verified_local",
+      "label": "Turbo Stereo Mono Collapse (Pika StCorrM 0.926)",
+      "summary": "Left and right channels collapse toward identical Rank-1 mean outputs (StCorrM 0.926 vs Base 0.783), flattening soundstage."
+    },
+    {
+      "id": "F04",
+      "type": "failure_mode",
+      "layer": "attention_cache",
+      "status": "verified_local",
+      "label": "Sparse/Quantized Stereo Decoherence & Harshness",
+      "summary": "Unprotected sparse/FP4 attention breaks L<->R phase coherence (Sol sink-off StCorrM 0.609; SLA prot_aud=F 0.62, Harsh +13.1)."
+    },
+    {
+      "id": "F05",
+      "type": "failure_mode",
+      "layer": "distillation",
+      "status": "verified_local",
+      "label": "Midrange Scoop & Dull Bandwidth Rolloff",
+      "summary": "LightX2V @0.8 scoops 300-3000 Hz by -4.1 dB; pi-H3 4st rolls off BW95 to 1557 Hz; AnyFlow2 Lighthouse drops BW95 to 1359 Hz."
+    },
+    {
+      "id": "F06",
+      "type": "failure_mode",
+      "layer": "distillation",
+      "status": "verified_local",
+      "label": "Broadband Non-Harmonic SFX Suppression",
+      "summary": "Harmonic-biased fixes (BaseTail46) collapse rain/impacts/fire textures (action_blade_rain PQ 6.68->5.17, HNR -7.85 dB)."
+    },
+    {
+      "id": "F07",
+      "type": "failure_mode",
+      "layer": "codec",
+      "status": "verified_local",
+      "label": "40Hz Latent Stride Click Lattice & 20ms Edge Step",
+      "summary": "AudioVAE edge artifact (+10 to +17 dB at t~20ms) and 800-sample stride clicks amplified under Turbo (1.141->1.288)."
+    },
+    {
+      "id": "F08",
+      "type": "failure_mode",
+      "layer": "conditioning",
+      "status": "verified_local",
+      "label": "Ref Leakage, Noise/Reverb Bleed, Ignored Refs & Babble",
+      "summary": "Monolithic ref_audio leaks room noise/cadence/words (Issue #95), collapses to 0.06s under wrong schema, gets ignored without text declaration, or babbles past 5s."
+    },
+    {
+      "id": "F09",
+      "type": "failure_mode",
+      "layer": "conditioning",
+      "status": "external_reported",
+      "label": "Audio-Training Catastrophic Video Collapse",
+      "summary": "Training shared-weight audio LoRAs without video constraints destroys visual fidelity and prompt adherence (AcademiaSD)."
+    },
+    {
+      "id": "F10",
+      "type": "failure_mode",
+      "layer": "ode_schedule",
+      "status": "verified_local",
+      "label": "A/V Desync, Cache Drift & Boundary Gibberish",
+      "summary": "Aggressive caching drifts lip-sync/HNR; 1-way post-ADR cannot steer video articulation; naive continuation masks cause boundary gibberish."
+    },
+    {
+      "id": "M01",
+      "type": "mechanism",
+      "layer": "attention_cache",
+      "status": "external_reported",
+      "label": "Exact-LSE Attention Partitioning (Alex240z + fblissjr)",
+      "summary": "Splits attention over disjoint key groups and merges exactly via kernel log-sum-exp normalizers, supporting continuous per-clause/head gain m.",
+      "url": "https://github.com/Alex240z/ComfyUI-Multi-Take-Audio"
+    },
+    {
+      "id": "M02",
+      "type": "mechanism",
+      "layer": "attention_cache",
+      "status": "external_reported",
+      "label": "AVCache Cross-Modal V->A Residual Caching",
+      "summary": "Recomputes cheap audio every step while caching per-layer V->A attention residuals + Kalman video drift (Mel err 0.719 vs KV 0.709 vs 1.693 uninjected).",
+      "url": "https://arxiv.org/abs/2612.11383"
+    },
+    {
+      "id": "M03",
+      "type": "mechanism",
+      "layer": "attention_cache",
+      "status": "external_reported",
+      "label": "H3FrozenVideoCache (AudioRefine INT4/FP8)",
+      "summary": "Caches frozen video hidden/KV states via blocks_replace['dit'] for ~5.7x faster audio refinement (20.7s->3.6s/step, 9.7GB INT4 on RTX 5090).",
+      "url": "https://github.com/Adudeguyman/ComfyUI-H3-AudioRefine"
+    },
+    {
+      "id": "M04",
+      "type": "mechanism",
+      "layer": "attention_cache",
+      "status": "external_reported",
+      "label": "Visual Context Downsampling & ROI Compression (xyzDist)",
+      "summary": "Reduces read-only video latent tokens 75%+ during audio regen; extensible to full-res mouth/hands ROI + pooled background.",
+      "url": "https://github.com/xyzDist/ComfyUI_Share_Files/blob/main/re-gen_audio.json"
+    },
+    {
+      "id": "M05",
+      "type": "mechanism",
+      "layer": "attention_cache",
+      "status": "external_reported",
+      "label": "StripeAttn / Sol3 / keboqi Audio-Protecting Sparsity",
+      "summary": "Keeps exact dense attention for audio/text/sync pathways while sparsifying 95% video->video tokens.",
+      "url": "https://arxiv.org/abs/2612.12344"
+    },
+    {
+      "id": "M06",
+      "type": "mechanism",
+      "layer": "attention_cache",
+      "status": "external_reported",
+      "label": "MiniMax-H3-Swift Audio Cache Veto & EchoCache Flux",
+      "summary": "Tracks audio-stream residual drift & 40Hz transient flux separately from 97.5% video tokens to trigger selective refresh.",
+      "url": "https://github.com/loading-awesome/MiniMax-H3-Swift"
+    },
+    {
+      "id": "M07",
+      "type": "mechanism",
+      "layer": "ode_schedule",
+      "status": "external_reported",
+      "label": "ShiftClockSampler & LegacySampling Dual-Clock ODE",
+      "summary": "Explicit independent rectified-flow integration for video & audio clocks vs ComfyUI carry / v0.30 derivative scaling.",
+      "url": "https://github.com/cicalooo/ComfyUI-ShiftClockSampler"
+    },
+    {
+      "id": "M08",
+      "type": "mechanism",
+      "layer": "ode_schedule",
+      "status": "external_reported",
+      "label": "UniAVC 2D (sigma_v, sigma_a) Off-Diagonal Conditioning",
+      "summary": "Trains/adapts across arbitrary (sigma_v, sigma_a) pairs including frozen clean video + noisy audio and intermediate substeps.",
+      "url": "https://arxiv.org/abs/2610.24791"
+    },
+    {
+      "id": "M09",
+      "type": "mechanism",
+      "layer": "ode_schedule",
+      "status": "external_reported",
+      "label": "Distill Locally Shortest-Path Teacher-Error Schedule",
+      "summary": "Builds directed sigma-jump error graph from teacher trajectories and solves exact shortest path per NFE budget.",
+      "url": "https://arxiv.org/abs/2609.36324"
+    },
+    {
+      "id": "M10",
+      "type": "mechanism",
+      "layer": "ode_schedule",
+      "status": "external_reported",
+      "label": "H3-ImageSigmaFix (Decoupled Solver vs AdaLN Sigma)",
+      "summary": "Separates numerical integration step sigma from timestep sigma fed into AdaLN conditioning.",
+      "url": "https://github.com/Alex240z/H3-ImageSigmaFix"
+    },
+    {
+      "id": "M11",
+      "type": "mechanism",
+      "layer": "ode_schedule",
+      "status": "external_reported",
+      "label": "Flow-Aligned-Regenerate (4-Axis Mask Separation)",
+      "summary": "Decouples continuous fractional numerical overlap mask (16 ticks / 400ms) from strictly binary semantic context mask.",
+      "url": "https://github.com/xmarre/MiniMax-H3-Flow-Aligned-Regenerate"
+    },
+    {
+      "id": "M12",
+      "type": "mechanism",
+      "layer": "ode_schedule",
+      "status": "external_reported",
+      "label": "SpectralHybridSampler & SelfRefiningSamplerPlus",
+      "summary": "Deterministic Euler on low-freq/structure basis + variance-preserving stochastic refresh on artifact-prone high-freq residuals.",
+      "url": "https://github.com/Alex240z/ComfyUI-SpectralHybridSampler"
+    },
+    {
+      "id": "M13",
+      "type": "mechanism",
+      "layer": "distillation",
+      "status": "verified_local",
+      "label": "DeTangle A-Side Orthogonal Excision & Zero-Hook LoRAs",
+      "summary": "Closed-form A-side conditioning against nuisance covariance G_c producing <500KB zero-hook Kohya LoRAs with >50x cross-modality silencing.",
+      "url": "notes/2026-12_detangle_adaln_and_ltx25/"
+    },
+    {
+      "id": "M14",
+      "type": "mechanism",
+      "layer": "distillation",
+      "status": "verified_local",
+      "label": "H3MiniAudioGuide (~2-4MiB Bottleneck-64 Residual)",
+      "summary": "Ultra-light residual MLP on audio tokens at B30/38/44 (or B36/42/48) supervised by Base-25st trajectories at <0.1s overhead.",
+      "url": "hypotheses/01_turbo_audio_quality.md"
+    },
+    {
+      "id": "M15",
+      "type": "mechanism",
+      "layer": "distillation",
+      "status": "external_reported",
+      "label": "MosaicAudio Specialist Multi-Teacher Distillation",
+      "summary": "Separate specialist velocity fields for Harmonic, Transient, Speech, Spatial, Broadband SFX, and Sync rather than one conflicting scalar loss.",
+      "url": "https://aclanthology.org/2026.emnlp-main.1013/"
+    },
+    {
+      "id": "M16",
+      "type": "mechanism",
+      "layer": "distillation",
+      "status": "external_reported",
+      "label": "Shimmer Artifact Diagnostics + Psychoacoustic Removal Cap",
+      "summary": "Taxonomy of shimmer/grain/whistles/sibilance/boxy/phasiness + strict cap on legitimate clean signal removed.",
+      "url": "https://github.com/henricksmedia/shimmer"
+    },
+    {
+      "id": "M17",
+      "type": "mechanism",
+      "layer": "distillation",
+      "status": "external_reported",
+      "label": "SonicMaster & SpectraMend Restoration / Confidence Infill",
+      "summary": "External generative mastering proposals (gated against hallucination) + confidence-weighted TF blending only in degraded regions.",
+      "url": "https://github.com/AMAAI-Lab/SonicMaster"
+    },
+    {
+      "id": "M18",
+      "type": "mechanism",
+      "layer": "conditioning",
+      "status": "external_reported",
+      "label": "Soundwich Multi-Stem & SepGen Estimated-Clean Stems",
+      "summary": "Native H3 multi-stem shared-video rows + sound/quiet carriers + SAM 3 entity routing (Soundwich) and clean-x0 stem branches (SepGen).",
+      "url": "https://github.com/CodyNing/Soundwich/tree/main/minimax-h3"
+    },
+    {
+      "id": "M19",
+      "type": "mechanism",
+      "layer": "conditioning",
+      "status": "external_reported",
+      "label": "AudioRefRouter Depth-Split + Dynamic Ref Release",
+      "summary": "Routes melody vs timbre references by block depth, adds selective noise to melody ref, and drops timing tokens mid-sampling.",
+      "url": "https://github.com/fblissjr/ComfyUI-h3-explorations/blob/main/audio_ref_router.py"
+    },
+    {
+      "id": "M20",
+      "type": "mechanism",
+      "layer": "conditioning",
+      "status": "external_reported",
+      "label": "DSP Factorization Lab + MSRCodec + Point-and-Play + DAIEN",
+      "summary": "Single-factor DSP pairs (WORLD formants vs F0, RIR, M/S, HRTF, noise), 4-stream MSRCodec probe teachers, and cue-gated timbre extraction.",
+      "url": "https://github.com/herbertLJY/MSRCodec"
+    },
+    {
+      "id": "M21",
+      "type": "mechanism",
+      "layer": "conditioning",
+      "status": "external_reported",
+      "label": "Closed-Loop Latent Probes (Pitch-Class) & Plug-and-Steer",
+      "summary": "~125k latent probes steering measurable acoustic residuals closed-loop + f'=(I+gW)f visual-gated source selection.",
+      "url": "https://arxiv.org/abs/2609.04516"
+    },
+    {
+      "id": "M22",
+      "type": "mechanism",
+      "layer": "conditioning",
+      "status": "external_reported",
+      "label": "AV-FlowEdit / EchoEdit Difference-Flow Surgical Edit",
+      "summary": "Inversion-free audio edits via d_a = v_a(z, c_tgt) - v_a(z, c_src) with spectral/event preservation masks.",
+      "url": "https://arxiv.org/abs/2610.13072"
+    },
+    {
+      "id": "M23",
+      "type": "mechanism",
+      "layer": "conditioning",
+      "status": "external_reported",
+      "label": "T8 Semantic Bridge & RefMods Ecosystem",
+      "summary": "Conditioning-space adapters on Qwen3-VL tokens and reusable safetensors audio/visual reference bundles.",
+      "url": "https://github.com/T8mars/MinimaxH3_Semantic_Bridge_Trainer-T8"
+    },
+    {
+      "id": "M24",
+      "type": "mechanism",
+      "layer": "codec",
+      "status": "external_reported",
+      "label": "Codec Ceiling Bench (Tonal Nature 2026 + MOSS-Eval + zimtohrli)",
+      "summary": "Direct S1-S10 electroacoustic stimulus bench (THD, SMPTE/CCIF/Multitone IMD, ESS, Dirac, L/R crosstalk) + MOSS-Eval + zimtohrli psychoacoustic distance.",
+      "url": "https://github.com/OpenMOSS/MOSS-Audio-Tokenizer-Eval"
+    },
+    {
+      "id": "M25",
+      "type": "mechanism",
+      "layer": "conditioning",
+      "status": "external_reported",
+      "label": "Brioch Step-by-Step x0_pred Audio Onset Decoding",
+      "summary": "Decodes intermediate x0_pred_audio(s) at every sigma to map exact step/sigma birth of F0 wobble, comb-ring, shimmer, and mono collapse.",
+      "url": "https://github.com/Brioch/ComfyUI-MiniMaxH3-Preview"
+    },
+    {
+      "id": "M26",
+      "type": "mechanism",
+      "layer": "conditioning",
+      "status": "external_reported",
+      "label": "SoundCues 40Hz Procedural Audio Motion Clock",
+      "summary": "Injects 40Hz procedural impulse islands (with quiet ambience floor) to anchor visual choreography then releases mid-sampling.",
+      "url": "https://github.com/fblissjr/ComfyUI-h3-explorations/blob/main/sound_cues.py"
+    },
+    {
+      "id": "H17",
+      "type": "hypothesis",
+      "layer": "codec",
+      "status": "hypothesis",
+      "label": "H17: Zero-DiT Audio-VAE Electroacoustic Ceiling",
+      "summary": "Stage-0 gate separating codec distortion (DAC+BigVGAN FP32 vs BF16) from DiT and distillation distortion.",
+      "source": "hypotheses/05_multistem_editing_and_closed_loop.md"
+    },
+    {
+      "id": "H43",
+      "type": "hypothesis",
+      "layer": "ode_schedule",
+      "status": "hypothesis",
+      "label": "H43: 4-Way Dual-Clock Sampler Parity Audit",
+      "summary": "Stage-0 gate comparing Official vs ComfyUI carry vs LegacySampling vs ShiftClockSampler before training any repair adapter.",
+      "source": "hypotheses/07_interference_clocks_and_factorization_codecs.md"
+    },
+    {
+      "id": "H35",
+      "type": "hypothesis",
+      "layer": "distillation",
+      "status": "hypothesis",
+      "label": "H35: Step-by-Step x0_pred Artifact-Onset Map",
+      "summary": "Decodes x0_pred_audio at every step to pinpoint exact sigma where F0 wobble, comb-ring, shimmer, and mono collapse appear.",
+      "source": "hypotheses/06_attention_partition_and_community_synergies.md"
+    },
+    {
+      "id": "H13",
+      "type": "hypothesis",
+      "layer": "ode_schedule",
+      "status": "hypothesis",
+      "label": "H13: Shortest-Path Teacher-Error Audio Schedule (+0.0s)",
+      "summary": "Graph-optimized per-stratum audio sigma schedules from Base-25st teacher error at zero extra runtime.",
+      "source": "hypotheses/05_multistem_editing_and_closed_loop.md"
+    },
+    {
+      "id": "H37",
+      "type": "hypothesis",
+      "layer": "attention_cache",
+      "status": "hypothesis",
+      "label": "H37: Unified Exact-LSE Attention Partition Engine",
+      "summary": "Single composable LSE attention policy unifying AVCache, Multi-Take, Soundwich, ClauseVolume, AudioRefRouter, and Sync Heads.",
+      "source": "hypotheses/06_attention_partition_and_community_synergies.md"
+    },
+    {
+      "id": "H25",
+      "type": "hypothesis",
+      "layer": "attention_cache",
+      "status": "hypothesis",
+      "label": "H25: 5-Arm Cross-Lab Sync-Head Validation",
+      "summary": "Tests Intersection vs MatlowAI vs Fred vs Union vs Random Control across Base, Pika, pi-H3, and AnyFlow2.",
+      "source": "hypotheses/06_attention_partition_and_community_synergies.md"
+    },
+    {
+      "id": "H26_38",
+      "type": "hypothesis",
+      "layer": "attention_cache",
+      "status": "hypothesis",
+      "label": "H26+H38: Cached Multi-Take Best-of-N Auto-Judged Audio",
+      "summary": "Generates 4-8 audio takes over 1 shared cached video context, pruned early in latent space (H22) and ranked by audio_meter_v3 + cProjCos.",
+      "source": "hypotheses/06_attention_partition_and_community_synergies.md"
+    },
+    {
+      "id": "H12_16",
+      "type": "hypothesis",
+      "layer": "distillation",
+      "status": "hypothesis",
+      "label": "H12+H16: 2D (sigma_v, sigma_a) Specialist MiniAudioGuides",
+      "summary": "Six tiny MosaicAudio specialist residual guides trained on off-diagonal (sigma_v, sigma_a) states with DeTangle isolation.",
+      "source": "hypotheses/05_multistem_editing_and_closed_loop.md"
+    },
+    {
+      "id": "H15_46",
+      "type": "hypothesis",
+      "layer": "conditioning",
+      "status": "hypothesis",
+      "label": "H15+H46: DSP Factorization Lab + MSRCodec Probes -> RefMods",
+      "summary": "Single-factor DSP pairs + MSRCodec 4-stream probes compiling orthogonal <500KB zero-hook acoustic dials and 4-slot RefMods (H45).",
+      "source": "research/synthesis/ACOUSTIC_FACTORIZATION_LAB.md"
+    },
+    {
+      "id": "H41_42",
+      "type": "hypothesis",
+      "layer": "conditioning",
+      "status": "hypothesis",
+      "label": "H41+H42: DeTangle Excision & Online Video-Orthogonal Audio LoRA",
+      "summary": "Cures AcademiaSD audio-only LoRA video collapse via post-hoc A-side excision or online gradient projection against G_vid+txt.",
+      "source": "hypotheses/07_interference_clocks_and_factorization_codecs.md"
+    },
+    {
+      "id": "H44_58",
+      "type": "hypothesis",
+      "layer": "ode_schedule",
+      "status": "hypothesis",
+      "label": "H44+H58: 4-Axis Decoupled Sampler & Continuation Masking",
+      "summary": "Independent (sigma_solve, sigma_cond, M_update, binary M_context) curing golden runes and long-form boundary gibberish.",
+      "source": "hypotheses/07_interference_clocks_and_factorization_codecs.md"
+    },
+    {
+      "id": "H49_50",
+      "type": "hypothesis",
+      "layer": "distillation",
+      "status": "hypothesis",
+      "label": "H49+H50: Synthetic Corruption Counterfactuals & Shimmer-Bounded Dials",
+      "summary": "Zero-rollout calibrated DSP defect pairs (comb, wobble, shimmer, mono, IMD) with psychoacoustic clean-signal removal caps.",
+      "source": "hypotheses/07_interference_clocks_and_factorization_codecs.md"
+    },
+    {
+      "id": "H51",
+      "type": "hypothesis",
+      "layer": "attention_cache",
+      "status": "hypothesis",
+      "label": "H51: Asymmetric Acoustic-Pathway Attention Precision",
+      "summary": "Full BF16/FP32 dense on A->A, Ref->A, V->A & articulation heads while aggressively sparsifying/quantizing 95% V->V tokens.",
+      "source": "hypotheses/07_interference_clocks_and_factorization_codecs.md"
+    },
+    {
+      "id": "H59",
+      "type": "hypothesis",
+      "layer": "attention_cache",
+      "status": "emergent_hypothesis",
+      "label": "H59 [EMERGENT]: L<->R Cross-Channel Stereo Head Atlas & Asymmetric M/S Unclamp",
+      "summary": "Because AudioVAE encodes L and R independently, 100% of stereo coherence lives in L<->R DiT attention. Maps 50x56 L<->R Stereo Heads, exposes LSE gain m_LR, and unclamps Rank-1 mean / refreshes Side (L-R) asymmetrically to fix BOTH Pika mono collapse and sparse-attn stereo ripping.",
+      "source": "hypotheses/08_emergent_graph_syntheses.md"
+    },
+    {
+      "id": "H60",
+      "type": "hypothesis",
+      "layer": "ode_schedule",
+      "status": "emergent_hypothesis",
+      "label": "H60 [EMERGENT]: Two-Phase Audio-Anchor -> High-Res Finish Schedule",
+      "summary": "Explicitly decouples macro AV timing/lip-articulation phase (sigma_a >= 0.55 joint Turbo) from high-precision acoustic rendering (sigma_a 0.55->0.0 with clean video context), eliminating blurry Step-0 z_v_est contamination.",
+      "source": "hypotheses/08_emergent_graph_syntheses.md"
+    },
+    {
+      "id": "H61",
+      "type": "hypothesis",
+      "layer": "attention_cache",
+      "status": "emergent_hypothesis",
+      "label": "H61 [EMERGENT]: 3-Tier Exact-LSE Residual-Cached Audio Substep Engine (<0.3s/step)",
+      "summary": "Combines Exp D + AVCache + Exact-LSE + 4 Sync Heads + ROI Compression: Tier 1 (B00-04, B25-34 & 4 sync heads) live ROI-KV; Tier 2 (B05-24, B35-44) cached audio-side (O_v, L_v) residuals (<200MB BF16); Tier 3 (B45-49) pure 400-token audio-only.",
+      "source": "hypotheses/08_emergent_graph_syntheses.md"
+    },
+    {
+      "id": "H62",
+      "type": "hypothesis",
+      "layer": "distillation",
+      "status": "emergent_hypothesis",
+      "label": "H62 [EMERGENT]: Per-40Hz-Frame Harmonicity/Flatness-Gated Repair Blending",
+      "summary": "Computes cheap per-25ms-frame harmonicity/spectral-flatness gate g_tonal(t) on x0_pred so harmonic/speech repair applies strictly to voiced/tonal frames while broadband SFX (rain/impacts) stays untouched — even inside mixed scenes like dialogue-in-rain.",
+      "source": "hypotheses/08_emergent_graph_syntheses.md"
+    },
+    {
+      "id": "H63",
+      "type": "hypothesis",
+      "layer": "conditioning",
+      "status": "emergent_hypothesis",
+      "label": "H63 [EMERGENT]: Closed-Loop Audio cProjCos -> ClauseVolume Softmax Auto-Balancer",
+      "summary": "Measures per-clause Audio cProjCos at Step 1 and automatically adjusts Exact-LSE ClauseVolume gains (m_dialogue, m_music, m_ref) on Steps 2..N — fixing ignored <Audio 1> refs, BGM bleed, and drowned speech in one zero-training pass.",
+      "source": "hypotheses/08_emergent_graph_syntheses.md"
+    },
+    {
+      "id": "H64",
+      "type": "hypothesis",
+      "layer": "codec",
+      "status": "emergent_hypothesis",
+      "label": "H64 [EMERGENT]: Codec Pre-Roll (+50ms) Edge-Step Trim & 40Hz Latent De-Click",
+      "summary": "Generates +2 pre-roll audio latent frames (+0.02% compute) and trims first 50ms post-BigVGAN to erase the +10 to +17 dB t=20ms edge step, plus non-transient temporal-derivative damping to suppress the 40Hz stride click lattice.",
+      "source": "hypotheses/08_emergent_graph_syntheses.md"
+    },
+    {
+      "id": "H65",
+      "type": "hypothesis",
+      "layer": "distillation",
+      "status": "emergent_hypothesis",
+      "label": "H65 [EMERGENT]: Reverse DeTangle Audio-Excised Turbo LoRA (vid=1.0, aud=alpha, +0.0s)",
+      "summary": "Applies closed-form DeTangle A-side surgery in reverse (Xc=audio, Xt=video) to existing Turbo LoRAs in B34-49 so a static drop-in .safetensors runs video at 1.0 and audio at alpha (0.0-0.5) with zero hooks and +0.0s latency.",
+      "source": "hypotheses/08_emergent_graph_syntheses.md"
+    },
+    {
+      "id": "H66",
+      "type": "hypothesis",
+      "layer": "distillation",
+      "status": "emergent_hypothesis",
+      "label": "H66 [EMERGENT]: Compounding Audio Quality Stack & Closed-Loop Flywheel",
+      "summary": "Integrates Stage-0 gates (H43+H17+H64) -> +0.0s floor (H13+H65+H59+H63) -> <1s 3-tier cached finish & latent-pruned Best-of-N (H61+H26_38) -> per-frame gated 2D specialists (H12_16+H62+H49_50).",
+      "source": "hypotheses/08_emergent_graph_syntheses.md"
+    }
+  ],
+  "edges": [
+    {"src": "E01", "dst": "F01", "rel": "EXPLAINS", "note": "B36-49 audio CKA plunge drives pi-H3 pitch wobble & thin HNR"},
+    {"src": "E01", "dst": "F02", "rel": "EXPLAINS", "note": "Late-block audio representation drift generates comb-ringing & grain"},
+    {"src": "E05", "dst": "F01", "rel": "CAUSES", "note": "Turbo AdaLN locks on video 2x stronger than audio; audio starves"},
+    {"src": "E05", "dst": "F03", "rel": "CAUSES", "note": "Late-block PR=1.00 Rank-1 collapse pushes L and R tokens onto identical mean"},
+    {"src": "E05", "dst": "F05", "rel": "CAUSES", "note": "Over-strong video-first Turbo LoRA scoops 300-3000Hz midrange"},
+    {"src": "E08", "dst": "F05", "rel": "EXPLAINS", "note": "LightX2V 0.5 vs 0.8 proves midrange scoop scales directly with Turbo LoRA strength on audio"},
+    {"src": "E10", "dst": "F01", "rel": "CAUSES", "note": "Skipping sigma_a [0.45->0.05] prevents formant & F0 fine convergence"},
+    {"src": "E10", "dst": "F02", "rel": "CAUSES", "note": "Single-jump 0.50->0.0 injects spectral comb & shimmer artifacts"},
+    {"src": "E10", "dst": "F07", "rel": "CAUSES", "note": "Large Euler jumps increase frame-to-frame delta-z_a, amplifying 40Hz BigVGAN clicks"},
+    {"src": "E07", "dst": "F07", "rel": "CAUSES", "note": "DAC+BigVGAN 800-sample stride and t=0 zero-padding create 40Hz click lattice & 20ms step"},
+    {"src": "E07", "dst": "F03", "rel": "EXPLAINS", "note": "Independent L/R VAE tokenization means stereo width depends 100% on DiT L<->R attention"},
+    {"src": "E07", "dst": "F04", "rel": "EXPLAINS", "note": "When sparse/FP4 attention drops L<->R links or sinks, independent L/R channels immediately decohere"},
+    {"src": "E06", "dst": "F03", "rel": "EXPLAINS", "note": "Measured Pika StCorrM 0.926 mono collapse"},
+    {"src": "E06", "dst": "F04", "rel": "EXPLAINS", "note": "Measured Sol sink-off StCorrM 0.609 & SLA prot_aud=F 0.62"},
+    {"src": "E04", "dst": "F06", "rel": "EXPLAINS", "note": "Off-manifold broadband rain activations get crushed by raw Base B46-49 weights"},
+    {"src": "E11", "dst": "F10", "rel": "CAUSES", "note": "Video-dominated cache admission skips audio updates, crashing HNR & lip-sync"},
+    {"src": "E12", "dst": "F10", "rel": "EXPLAINS", "note": "Fractional masks in H3 internal conditioning corrupt boundaries & paint runes"},
+    {"src": "E15", "dst": "F08", "rel": "EXPLAINS", "note": "Monolithic ref_audio conditioning causes collapse/bleed/babble outside narrow prompt cells"},
+    {"src": "E16", "dst": "F09", "rel": "EXPLAINS", "note": "Unconstrained audio LoRA overwrites shared transformer weights used by video"},
+    {"src": "E16", "dst": "F08", "rel": "EXPLAINS", "note": "Undeclared refs are ignored; ref speech words leak/repeat (Issue #95)"},
+
+    {"src": "F03", "dst": "F04", "rel": "CONFLICTS_WITH", "note": "Stereo Polarity Paradox: Turbo over-couples L/R into mono while sparse attn under-couples L/R into phase rip"},
+    {"src": "F01", "dst": "F06", "rel": "CONFLICTS_WITH", "note": "BaseTail46 Paradox: naive harmonic restoration destroys broadband non-harmonic SFX"},
+    {"src": "F09", "dst": "F05", "rel": "CONFLICTS_WITH", "note": "Shared-weight LoRAs create bidirectional video<->audio interference (video Turbo breaks audio; audio LoRA breaks video)"},
+    {"src": "M03", "dst": "F10", "rel": "CONFLICTS_WITH", "note": "Freezing video context stops V<-A feedback between refreshes"},
+    {"src": "M05", "dst": "F04", "rel": "CONFLICTS_WITH", "note": "Naive video-first sparsity breaks audio unless audio/sync rows are strictly protected"},
+
+    {"src": "M24", "dst": "H17", "rel": "ENABLES", "note": "Synthetic S1-S10 stimuli + MOSS-Eval + zimtohrli establish codec ceiling"},
+    {"src": "E07", "dst": "H17", "rel": "GATED_BY", "note": "Must measure codec floor before blaming DiT"},
+    {"src": "H17", "dst": "F07", "rel": "BOUNDS", "note": "Separates irreducible VAE distortion from fixable DiT error"},
+    {"src": "M07", "dst": "H43", "rel": "ENABLES", "note": "ShiftClockSampler & LegacySampling test numerical integration parity"},
+    {"src": "E10", "dst": "H43", "rel": "GATED_BY", "note": "Verify dual-clock ODE math before training any repair guide"},
+    {"src": "H43", "dst": "F01", "rel": "MITIGATES", "note": "Removes any avoidable ODE-step F0/integration artifact"},
+    {"src": "H43", "dst": "F02", "rel": "MITIGATES", "note": "Removes sampler-induced ringing/regression"},
+    {"src": "M25", "dst": "H35", "rel": "ENABLES", "note": "Step-by-step x0_pred waveform decoding"},
+    {"src": "M16", "dst": "H35", "rel": "SYNERGIZES_WITH", "note": "Shimmer artifact detectors score each x0_pred(s) onset"},
+    {"src": "H35", "dst": "H13", "rel": "ENABLES", "note": "Pinpoints exact sigma intervals with largest error for shortest-path scheduling"},
+    {"src": "M09", "dst": "H13", "rel": "ENABLES", "note": "Graph shortest-path teacher-error schedule"},
+    {"src": "H13", "dst": "F01", "rel": "MITIGATES", "note": "Allocates NFE into [0.45->0.05] F0/formant zone at +0.0s"},
+    {"src": "H13", "dst": "F02", "rel": "MITIGATES", "note": "Eliminates giant 0.50->0.0 jump that breeds comb/shimmer"},
+    {"src": "H13", "dst": "F05", "rel": "MITIGATES", "note": "Recovers high-frequency bandwidth & midrange detail at same NFE"},
+
+    {"src": "M01", "dst": "H37", "rel": "UNIFIES", "note": "Exact LSE merging unifies Multi-Take, ClauseVolume, AVCache, RefRouter, Sync Heads"},
+    {"src": "M02", "dst": "H37", "rel": "UNIFIES", "note": "Cached V->A residuals slot directly into Exact-LSE partition"},
+    {"src": "M03", "dst": "H37", "rel": "UNIFIES", "note": "Frozen video cache provides the shared video key partition"},
+    {"src": "M18", "dst": "H37", "rel": "UNIFIES", "note": "Soundwich multi-stem rows share video via LSE partition"},
+    {"src": "M19", "dst": "H37", "rel": "UNIFIES", "note": "AudioRefRouter depth/time gating executes via LSE gain policy"},
+    {"src": "E03", "dst": "H25", "rel": "ENABLES", "note": "Cross-lab overlap motivates 5-arm ablation around B23.H50 & 4 shared A<-V heads"},
+    {"src": "H25", "dst": "H37", "rel": "SYNERGIZES_WITH", "note": "Validated head sets supply minimal exact-attention mask for H37"},
+    {"src": "H25", "dst": "F10", "rel": "MITIGATES", "note": "Targeted sync-head protection/gain locks lip-sync and foley timing"},
+
+    {"src": "M01", "dst": "H26_38", "rel": "ENABLES", "note": "Shared video attention enables N parallel audio takes"},
+    {"src": "M03", "dst": "H26_38", "rel": "SYNERGIZES_WITH", "note": "Frozen video cache amortizes Best-of-N audio refinement"},
+    {"src": "E13", "dst": "H26_38", "rel": "ENABLES", "note": "Audio cProjCos + audio_meter_v3 automatically select winning take"},
+    {"src": "H26_38", "dst": "F01", "rel": "MITIGATES", "note": "Best-of-N rejects pitch-wobbly seeds without re-rendering video"},
+    {"src": "H26_38", "dst": "F02", "rel": "MITIGATES", "note": "Best-of-N filters comb/shimmer outliers automatically"},
+    {"src": "H26_38", "dst": "F08", "rel": "MITIGATES", "note": "Auto-judge rejects babble & speech-leakage takes"},
+
+    {"src": "M08", "dst": "H12_16", "rel": "ENABLES", "note": "2D (sigma_v, sigma_a) supervision fixes off-diagonal substep artifacts"},
+    {"src": "M14", "dst": "H12_16", "rel": "UNIFIES", "note": "Bottleneck-64 residual adapter provides <4MiB carrier"},
+    {"src": "M15", "dst": "H12_16", "rel": "UNIFIES", "note": "6 specialist teachers prevent monolithic objective interference"},
+    {"src": "M13", "dst": "H12_16", "rel": "SYNERGIZES_WITH", "note": "DeTangle isolates specialist adapters from each other and from video"},
+    {"src": "E01", "dst": "H12_16", "rel": "ENABLES", "note": "Targets exact B36-49 divergence cliff where Turbo audio breaks"},
+    {"src": "H12_16", "dst": "F01", "rel": "MITIGATES", "note": "Harmonic & Speech specialists restore F0 & HNR inside Turbo pass"},
+    {"src": "H12_16", "dst": "F02", "rel": "MITIGATES", "note": "Removes comb-ringing & metallic distortion"},
+    {"src": "H12_16", "dst": "F06", "rel": "MITIGATES", "note": "Dedicated Broadband SFX specialist protects rain/impacts"},
+
+    {"src": "M20", "dst": "H15_46", "rel": "UNIFIES", "note": "10-factor DSP lab + MSRCodec + Point-and-Play + DAIEN supervise clean disentanglement"},
+    {"src": "M13", "dst": "H15_46", "rel": "ENABLES", "note": "Compiles clean single-factor directions into orthogonal <500KB zero-hook LoRAs"},
+    {"src": "M19", "dst": "H15_46", "rel": "SYNERGIZES_WITH", "note": "Depth-split & dynamic ref release pairs with orthogonal timbre RefMods"},
+    {"src": "M23", "dst": "H15_46", "rel": "SYNERGIZES_WITH", "note": "4-slot disentangled RefMods + acoustic semantic bridge"},
+    {"src": "H15_46", "dst": "F08", "rel": "MITIGATES", "note": "Separates speaker timbre from room noise, reverb, and cadence leakage"},
+
+    {"src": "E16", "dst": "H41_42", "rel": "ENABLES", "note": "AcademiaSD 69-clip failure defines exact benchmark"},
+    {"src": "M13", "dst": "H41_42", "rel": "ENABLES", "note": "Post-hoc DeTangle A-side excision & online video-orthogonal gradients"},
+    {"src": "E01", "dst": "H41_42", "rel": "SYNERGIZES_WITH", "note": "Late-block B34-49 restriction aligns with Fizgig + CKA cliff"},
+    {"src": "H41_42", "dst": "F09", "rel": "MITIGATES", "note": "Trains specialized voice/foley/music LoRAs without wrecking video"},
+
+    {"src": "M11", "dst": "H44_58", "rel": "ENABLES", "note": "Separates fractional update mask from binary semantic context mask"},
+    {"src": "M10", "dst": "H44_58", "rel": "UNIFIES", "note": "Decouples conditioning sigma from solver sigma"},
+    {"src": "E12", "dst": "H44_58", "rel": "ENABLES", "note": "Satisfies H3 binary denoise_mask_conds invariant"},
+    {"src": "H44_58", "dst": "F10", "rel": "MITIGATES", "note": "Eliminates golden runes and long-form boundary gibberish"},
+
+    {"src": "M16", "dst": "H49_50", "rel": "ENABLES", "note": "Shimmer taxonomy + psychoacoustic clean-signal cap"},
+    {"src": "M17", "dst": "H49_50", "rel": "SYNERGIZES_WITH", "note": "SonicMaster + SpectraMend complement synthetic defect pairs"},
+    {"src": "M13", "dst": "H49_50", "rel": "SYNERGIZES_WITH", "note": "Compiles artifact-specific repair directions into bounded Dials"},
+    {"src": "H49_50", "dst": "F02", "rel": "MITIGATES", "note": "Directly targets comb-ring, shimmer, whistles, and vocal grain"},
+    {"src": "H49_50", "dst": "F05", "rel": "MITIGATES", "note": "Synthetic band-limit & EQ pairs recover natural spectral balance"},
+    {"src": "H49_50", "dst": "F06", "rel": "BOUNDS", "note": "Psychoacoustic clean-signal removal cap prevents stripping legitimate rain/SFX"},
+
+    {"src": "M05", "dst": "H51", "rel": "ENABLES", "note": "StripeAttn / Sol3 / keboqi modality-partitioned sparse attention"},
+    {"src": "E03", "dst": "H51", "rel": "SYNERGIZES_WITH", "note": "Protects exact cross-lab sync & articulation heads"},
+    {"src": "H51", "dst": "F04", "rel": "MITIGATES", "note": "Dense BF16/FP32 A->A and V->A prevents sparse-attn stereo rip & harshness"},
+
+    {"src": "E07", "dst": "H59", "rel": "ENABLES", "note": "Independent L/R VAE tokenization isolates stereo imaging inside L<->R DiT attention"},
+    {"src": "E06", "dst": "H59", "rel": "ENABLES", "note": "Dual opposite failure (Pika 0.926 vs Sol 0.609) exposes L<->R coupling knob"},
+    {"src": "E05", "dst": "H59", "rel": "SYNERGIZES_WITH", "note": "Rank-1 mean collapse on Side (L-R) explains Pika mono collapse"},
+    {"src": "M01", "dst": "H59", "rel": "ENABLES", "note": "Exact-LSE partitioning separates Same-Channel (L->L, R->R) from Cross-Channel (L<->R) gain m_LR"},
+    {"src": "M12", "dst": "H59", "rel": "SYNERGIZES_WITH", "note": "Asymmetric Mid deterministic + Side stochastic refresh cures mono collapse & comb"},
+    {"src": "H59", "dst": "F03", "rel": "MITIGATES", "note": "Un-collapses Pika mono directly via m_LR & Side M_audio unclamp"},
+    {"src": "H59", "dst": "F04", "rel": "MITIGATES", "note": "Protects L<->R Stereo Heads densely under sparse/quantized attention"},
+    {"src": "H59", "dst": "F02", "rel": "MITIGATES", "note": "Breaks coherent L/R phase-shifted comb summation"},
+
+    {"src": "E09", "dst": "H60", "rel": "ENABLES", "note": "PostBase20 proves clean-video low-sigma polish gives massive F0/Comb/Stereo gains"},
+    {"src": "E10", "dst": "H60", "rel": "ENABLES", "note": "Macro AV lock completes by sigma_a~0.55; degradation lives in [0.55->0.0]"},
+    {"src": "M08", "dst": "H60", "rel": "SYNERGIZES_WITH", "note": "Cleanly bridges joint Turbo anchor into frozen-video finish"},
+    {"src": "M26", "dst": "H60", "rel": "SYNERGIZES_WITH", "note": "Optional 40Hz SoundCues anchor Phase-1 visual timing before Phase-2 rendering"},
+    {"src": "H60", "dst": "F01", "rel": "MITIGATES", "note": "Runs fine low-sigma ODE on clean video to lock F0 & HNR"},
+    {"src": "H60", "dst": "F10", "rel": "MITIGATES", "note": "Preserves Phase-1 V<-A lip articulation while avoiding blurry Step-0 z_v_est contamination"},
+
+    {"src": "E01", "dst": "H61", "rel": "ENABLES", "note": "B00-32 stays 0.95-1.00 CKA aligned; audio synthesis tail is B34-49"},
+    {"src": "E02", "dst": "H61", "rel": "ENABLES", "note": "Bimodal V->A peaks (B00-04, B25-34) & B45-49=0.0141 justify 3-tier block split"},
+    {"src": "E03", "dst": "H61", "rel": "ENABLES", "note": "4 cross-validated sync heads get Tier-1 live attention"},
+    {"src": "M01", "dst": "H61", "rel": "ENABLES", "note": "Exact-LSE merges cached (O_v, L_v) audio-side residuals with live 400-token (O_a, L_a)"},
+    {"src": "M02", "dst": "H61", "rel": "UNIFIES", "note": "AVCache residual caching slashes VRAM from 9.7GB to <200MB BF16"},
+    {"src": "M04", "dst": "H61", "rel": "SYNERGIZES_WITH", "note": "ROI mouth/hand video compression shrinks Tier-1 KV compute >80%"},
+    {"src": "M06", "dst": "H61", "rel": "SYNERGIZES_WITH", "note": "Audio cache veto + EchoCache flux triggers Tier-1 refresh only on transients"},
+    {"src": "H61", "dst": "H60", "rel": "ENABLES", "note": "Makes Phase-2 multi-step audio finish cost <1-2s total instead of +40-90s"},
+    {"src": "H61", "dst": "H26_38", "rel": "ENABLES", "note": "Makes 8-take Best-of-N audio finish feasible in seconds"},
+    {"src": "H61", "dst": "F10", "rel": "MITIGATES", "note": "Audio-veto Tier-1 refresh preserves sync while avoiding LiteCa HNR collapse"},
+
+    {"src": "E04", "dst": "H62", "rel": "ENABLES", "note": "BaseTail46 rain collapse demands frame-level harmonic vs broadband discrimination"},
+    {"src": "M15", "dst": "H62", "rel": "SYNERGIZES_WITH", "note": "Routes voiced frames to Harmonic/Speech specialists and broadband frames to SFX specialist"},
+    {"src": "M12", "dst": "H62", "rel": "SYNERGIZES_WITH", "note": "Deterministic integration on tonal frames, variance-preserving stochastic on broadband"},
+    {"src": "M16", "dst": "H62", "rel": "SYNERGIZES_WITH", "note": "Pairs frame harmonicity gate with psychoacoustic removal cap"},
+    {"src": "H62", "dst": "F06", "rel": "MITIGATES", "note": "Eliminates broadband SFX collapse even inside mixed dialogue-in-rain clips"},
+    {"src": "H62", "dst": "F01", "rel": "MITIGATES", "note": "Allows aggressive F0/HNR repair on voiced frames without SFX collateral damage"},
+
+    {"src": "E13", "dst": "H63", "rel": "ENABLES", "note": "Audio cProjCos scores per-clause adherence at Step 1 in 1 pass"},
+    {"src": "M01", "dst": "H63", "rel": "ENABLES", "note": "ClauseVolume LSE gain m_clause dynamically rebalances softmax competition"},
+    {"src": "M21", "dst": "H63", "rel": "SYNERGIZES_WITH", "note": "Turns ClauseVolume into a zero-training closed-loop feedback controller"},
+    {"src": "M22", "dst": "H63", "rel": "SYNERGIZES_WITH", "note": "Conditional velocity difference aligns cProjCos attribution with AV-FlowEdit"},
+    {"src": "H63", "dst": "F08", "rel": "MITIGATES", "note": "Rescues ignored <Audio 1> refs, suppresses unwanted BGM bleed, and prevents drowned dialogue"},
+
+    {"src": "E07", "dst": "H64", "rel": "ENABLES", "note": "Measured +10 to +17 dB t=20ms edge step & 40Hz stride click lattice"},
+    {"src": "M12", "dst": "H64", "rel": "SYNERGIZES_WITH", "note": "Non-transient latent temporal-FFT damping targets 40Hz stride aliasing without blunting transients"},
+    {"src": "H17", "dst": "H64", "rel": "GATED_BY", "note": "H17 zero-DiT bench validates pre-roll trim directly on AudioVAE in 2 minutes"},
+    {"src": "H64", "dst": "F07", "rel": "MITIGATES", "note": "Eliminates t=20ms edge noise step (+0.02% tokens) and damps 40Hz Turbo click amplification"},
+
+    {"src": "E05", "dst": "H65", "rel": "ENABLES", "note": "Turbo LoRAs are video-first (AdaLN 0.52 vs 0.27) and collapse late audio blocks"},
+    {"src": "E08", "dst": "H65", "rel": "ENABLES", "note": "Aug 9 sweep proved strength 0.5 beats 0.8 on audio midrange"},
+    {"src": "E01", "dst": "H65", "rel": "ENABLES", "note": "Restricting reverse excision to B34-49 targets exact audio divergence cliff"},
+    {"src": "E14", "dst": "H65", "rel": "ENABLES", "note": "DeTangle A-side surgery already proved 53.6x cross-modality silencing on H3"},
+    {"src": "M13", "dst": "H65", "rel": "ENABLES", "note": "Closed-form reverse DeTangle (Xc=audio) compiles static vid=1.0, aud=alpha .safetensors"},
+    {"src": "H65", "dst": "F05", "rel": "MITIGATES", "note": "Cures midrange scoop & dull BW95 at +0.0s runtime with zero hooks"},
+    {"src": "H65", "dst": "F02", "rel": "MITIGATES", "note": "Reduces Pika/Turbo comb-ringing by attenuating video-first Rank-1 audio kick"},
+    {"src": "H65", "dst": "F03", "rel": "MITIGATES", "note": "Attenuates late Rank-1 mono collapse on audio tokens while keeping video 4-step sharp"},
+
+    {"src": "H43", "dst": "H66", "rel": "ENABLES", "note": "Stage-0 ODE correctness foundation"},
+    {"src": "H17", "dst": "H66", "rel": "ENABLES", "note": "Stage-0 codec ceiling foundation"},
+    {"src": "H64", "dst": "H66", "rel": "ENABLES", "note": "Zero-cost codec edge & 40Hz click cleanup"},
+    {"src": "H13", "dst": "H66", "rel": "SYNERGIZES_WITH", "note": "+0.0s schedule optimization layer"},
+    {"src": "H65", "dst": "H66", "rel": "SYNERGIZES_WITH", "note": "+0.0s zero-hook audio-excised Turbo LoRA layer"},
+    {"src": "H59", "dst": "H66", "rel": "SYNERGIZES_WITH", "note": "+0.0s L<->R stereo coherence lock"},
+    {"src": "H63", "dst": "H66", "rel": "SYNERGIZES_WITH", "note": "Zero-training closed-loop clause/ref auto-balancer"},
+    {"src": "H61", "dst": "H66", "rel": "SYNERGIZES_WITH", "note": "<1s 3-tier cached audio substep engine"},
+    {"src": "H62", "dst": "H66", "rel": "SYNERGIZES_WITH", "note": "Per-40Hz-frame harmonicity/flatness gate protecting broadband SFX"},
+    {"src": "H12_16", "dst": "H66", "rel": "SYNERGIZES_WITH", "note": "Specialist 2D MiniAudioGuides for residual restoration"}
+  ]
+}
