@@ -48,15 +48,16 @@ Before training new adapters, establish the exact speed-vs-quality Pareto across
 
 ---
 
-## Trajectory 4 — Reference Audio Exact Match vs. Voice Timbre Influence (`T4`)
-* **Target:** Hypotheses `H3.2`, `H3.3`, `H3.4`, `H3.5`, `H4.1` on `ref2va` (`ref_audio_0..2`).
-* **Dataset (`32×32`, `N = 24` paired cells):**
-  - **Cell A (Clean Timbre + Opposite Emotion Prompt):** Neutral clean ref → Rage / Contempt / Exhaustion / Tender prompt (tests emotion freedom vs identity lock; closes `H3.5`!).
-  - **Cell B (Dirty/Noisy/Reverberant Ref + Clean Studio Prompt):** Noisy cafe / heavy-reverb / BGM-contaminated ref → Clean dry studio booth prompt (tests **anti-leakage**: copy voice timbre ONLY, drop reference background noise & room!).
-  - **Cell C (Exact Match Ladder, `γ ∈ [0.0, 0.25, 0.50, 0.75, 1.0]`):** Sweep smooth interpolation from prompt-only → timbre-only → full acoustic/environment match.
+## Trajectory 4 — Reference Audio Exact Match vs. Voice Timbre Influence (`T4`) & Leakage Gate (`H57`)
+* **Target:** Hypotheses `H3.2`, `H3.3`, `H3.4`, `H3.5`, `H4.1`, `H45`, `H47`, `H57` on `ref2va` / `FLVA-AudioRef` (`ref_audio_0..2`).
+* **Dataset (`32×32`, `N = 28` paired cells):**
+  - **Cell A (Clean Timbre + Opposite Emotion Prompt):** Neutral clean ref → Rage / Contempt / Exhaustion / Tender prompt (tests emotion freedom vs identity lock; closes `H3.5`).
+  - **Cell B (Dirty/Noisy/Reverberant Ref + Clean Studio Prompt):** Noisy cafe / heavy-reverb / BGM-contaminated ref → Clean dry studio booth prompt (tests **anti-leakage**: copy voice timbre ONLY, drop reference background noise & room).
+  - **Cell C (Exact Match Ladder, `γ ∈ [0.0, 0.25, 0.50, 0.75, 1.0]`):** Sweep smooth interpolation from prompt-only → timbre-only → full acoustic/environment match (using exact-waveform bypass when verbatim audio output is desired).
   - **Cell D (Inverted Environment-Only Ref):** Copy room/ambience from ref onto a *different* prompted speaker.
-* **Primary Metrics:** `ECAPA-TDNN` / `WavLM` speaker cosine (to ref), `DNSMOS BAK` & `NISQA Noisiness` (noise bleed), `RT60`/MTF (reverb bleed), `driftmeter.breath_events` & F0/tilt distance (prompted emotion adherence), `WER` & voiced duration (zero `0.06 s` collapse!), and **PEAQ / ViSQOL** (at `γ = 1.0` exact-match endpoint).
-* **Gate:** Strict Pareto domination over stock `voice_identity_only` and `voice_timbre_and_performance` — maintaining `≥ 90%` of raw speaker cosine while slashing noise/reverb bleed and achieving `0%` collapse.
+  - **Cell E (`H57` Reference Speech Leakage, Dialogue Repetition & Utilization Stress Test):** Informed by [MiniMax-AI/MiniMax-H3#95](https://github.com/MiniMax-AI/MiniMax-H3/issues/95) and [AcademiaSD](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-MiniMax-H3) — pass speech references containing distinct spoken phrases under both declared and undeclared text-encoder payloads, explicitly scoring: (1) **reference-phrase n-gram leakage** into target speech, (2) **unsolicited / repeated target phrases**, and (3) **reference utilization vs. reconstruction gap** (distinguishing an accurately reconstructed reference from one the generator actually uses!).
+* **Primary Metrics:** `ECAPA-TDNN` / `WavLM` speaker cosine (to ref), `DNSMOS BAK` & `NISQA Noisiness` (noise bleed), `RT60`/MTF (reverb bleed), `driftmeter.breath_events` & F0/tilt distance (prompted emotion adherence), `WER/CER`, **reference n-gram leak rate**, **phrase repetition rate**, voiced duration (zero `0.06 s` collapse), and **PEAQ / ViSQOL / Zimtohrli** (at `γ = 1.0` exact-match endpoint).
+* **Gate:** Strict Pareto domination over stock `voice_identity_only` and `voice_timbre_and_performance` — maintaining `≥ 90%` of raw speaker cosine while slashing noise/reverb bleed, `0%` collapse, and `0%` reference word leakage.
 
 ---
 

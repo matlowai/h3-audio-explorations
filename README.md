@@ -32,24 +32,26 @@ h3-audio-explorations/
 ├── AGENTS.md                                  # Research & measurement invariants (pre-AAC FLAC, -23 LUFS, SFX gate, /mnt/weights hygiene)
 ├── THANKS.md                                  # Full external attributions, community repos & IEC/AES/ITU/Klippel standards
 ├── research/
-│   ├── SOURCE_INDEX.md                        # Master index of 21 papers & 29 community repos (canonical URLs + epistemic provenance)
+│   ├── SOURCE_INDEX.md                        # Master index of external papers, H3 community repos, factorization codecs & indexes
 │   └── synthesis/
 │       ├── UNIFIED_ATTENTION_AND_DAW_ARCHITECTURE.md  # Exact-LSE Partition Engine (H37) + H3 Acoustic Director blueprint
 │       ├── SYNC_HEAD_CROSS_VALIDATION.md      # MatlowAI <-> Fred Bliss (fblissjr) 50x56 sync-head overlap & 5-arm protocol
-│       └── ACOUSTIC_FACTORIZATION_LAB.md      # 10-factor DSP contrastive lab (WORLD/RIR/M-S/HRTF/Noise) for clean DeTangle dials
+│       ├── ACOUSTIC_FACTORIZATION_LAB.md      # 10-factor DSP contrastive lab (WORLD/RIR/M-S/HRTF/Noise) for clean DeTangle dials
+│       └── FOUR_AXIS_SAMPLER_AND_CORRUPTION_TRAINING.md  # Dual-Clock Parity (H43), 4-Axis Sampler (H44), AcademiaSD DeTangle (H41-42), Asymmetric Precision (H51) & Corruption Training (H49)
 ├── docs/
 │   ├── EXPERIMENT_CATALOG.md                  # Chronological catalog of all 7 local eras (2026-08-06 -> 2026-12-14)
 │   ├── ARCHITECTURE_AND_MECHANISMS.md         # MiniMax-H3 audio VAE (32kHz DAC+BigVGAN, 40Hz) & 50-block DiT internal map
 │   ├── KNOWN_TRAPS_AND_AUDITS.md              # 17 hard-won traps & falsified dead ends (read before launching runs!)
 │   └── EXTERNAL_REPOS_INTEGRATION.md          # Tiered integration ledger & 4-step intake rubric
 ├── hypotheses/
-│   ├── README.md                              # Unified index & recommended 6-stage execution order (H1.1–H4.3 + H11–H40)
+│   ├── README.md                              # Unified index & Stage-0-first execution order (H1.1–H4.3 + H11–H58)
 │   ├── 01_turbo_audio_quality.md              # H1.1–H1.5: Low-step turbo quality & cached multi-rate
 │   ├── 02_audio_steering_and_control.md       # H2.1–H2.4: Basin dials, sync-head gain, cProjCos & hidden prefix
 │   ├── 03_attribute_separation_and_ref_timbre.md  # H3.1–H3.5: Noise/room/BGM separation & exact-match vs timbre-only ref audio
 │   ├── 04_finetuning_and_cross_model.md       # H4.1–H4.3: Audio-only fine-tuning, DeTangle excision & B00–04/B25–34 V->A engine
 │   ├── 05_multistem_editing_and_closed_loop.md    # H11–H24: Soundwich+AVCache, UniAVC 2D, MosaicAudio, Closed-Loop Probes, FlowEdit
-│   └── 06_attention_partition_and_community_synergies.md  # H25–H40: Unified LSE Engine, Multi-Take+Cache, ClauseVolume, SoundCues, Swift Veto
+│   ├── 06_attention_partition_and_community_synergies.md  # H25–H40: Unified LSE Engine, Multi-Take+Cache, ClauseVolume, SoundCues, Swift Veto
+│   └── 07_interference_clocks_and_factorization_codecs.md # H41–H58: AcademiaSD DeTangle, ShiftClock Parity, 4-Axis Sampler, MSRCodec, Point-and-Play, Shimmer, StripeAttn, Issue #95
 ├── benchmarks/
 │   ├── README.md                              # Gate 1 (synthetic) -> Gate 2 (real paired + ears) governance
 │   ├── AUDIO_ENGINEERING_METRICS_ROADMAP.md   # Loudspeaker, broadcast, psychoacoustic, PRISM-Bench & neural MOS specs
