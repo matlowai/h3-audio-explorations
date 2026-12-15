@@ -36,7 +36,10 @@ h3-audio-explorations/
 │   ├── graph/
 │   │   ├── knowledge_graph.json               # Machine-readable typed graph (73 nodes, 140 directed edges)
 │   │   ├── analyze_graph.py                   # Graph validator, betweenness/coverage analyzer & report generator
-│   │   └── GRAPH_REPORT.md                    # Computed bridge hubs, failure-mode coverage, conflicts & provenance
+│   │   ├── GRAPH_REPORT.md                    # Computed bridge hubs, failure-mode coverage, conflicts & provenance
+│   │   ├── score_experiments.py               # Multi-criteria 1-10 ROI scorer across all 38 distinct experiments
+│   │   ├── experiment_scores.json             # Machine-readable 1-10 scores & AQ_ROI / CTRL_ROI / Leverage rankings
+│   │   └── EXPERIMENT_SCORECARD.md            # Ranked Audio Quality, Control & Asymmetric Leverage tables + 3-day sprint plan
 │   └── synthesis/
 │       ├── UNIFIED_ATTENTION_AND_DAW_ARCHITECTURE.md  # Exact-LSE Partition Engine (H37) + H3 Acoustic Director blueprint
 │       ├── SYNC_HEAD_CROSS_VALIDATION.md      # MatlowAI <-> Fred Bliss (fblissjr) 50x56 sync-head overlap & 5-arm protocol
