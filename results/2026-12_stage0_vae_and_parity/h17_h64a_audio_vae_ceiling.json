@@ -1,0 +1,1230 @@
+{
+  "benchmark": "H17 + H64a Zero-DiT MiniMax-H3 Audio-VAE Electroacoustic Ceiling",
+  "vae_path": "/mnt/weights/ai/model-packages/minimax/minimax-h3/vae/minimax_h3_audio_vae_fp32.safetensors",
+  "device_name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "sample_rate": 32000,
+  "hop_length": 800,
+  "elapsed_s": 5.97,
+  "precisions": {
+    "fp32": {
+      "S1_sine": {
+        "freq_sweep_minus6dbfs": {
+          "100Hz": {
+            "gain_err_db": -0.091,
+            "thd_pct": 2.0567,
+            "thd_db": -33.74,
+            "h2_db": -34.33,
+            "h3_db": -43.58,
+            "h4_10_db": -49.95,
+            "thdn_pct": 2.4145,
+            "sinad_db": 32.34,
+            "sideband_40hz_db": -41.99,
+            "higher_order_weighted_db": -32.85
+          },
+          "440Hz": {
+            "gain_err_db": 0.0614,
+            "thd_pct": 0.1561,
+            "thd_db": -56.13,
+            "h2_db": -56.47,
+            "h3_db": -67.89,
+            "h4_10_db": -76.86,
+            "thdn_pct": 0.7527,
+            "sinad_db": 42.47,
+            "sideband_40hz_db": -43.12,
+            "higher_order_weighted_db": -55.51
+          },
+          "1000Hz": {
+            "gain_err_db": -0.5541,
+            "thd_pct": 0.3811,
+            "thd_db": -48.38,
+            "h2_db": -48.39,
+            "h3_db": -91.82,
+            "h4_10_db": -75.56,
+            "thdn_pct": 0.7636,
+            "sinad_db": 42.34,
+            "sideband_40hz_db": -46.19,
+            "higher_order_weighted_db": -48.33
+          },
+          "4000Hz": {
+            "gain_err_db": -4.9869,
+            "thd_pct": 1.1405,
+            "thd_db": -38.86,
+            "h2_db": -38.86,
+            "h3_db": -93.74,
+            "h4_10_db": null,
+            "thdn_pct": 10.5222,
+            "sinad_db": 19.56,
+            "sideband_40hz_db": -21.37,
+            "higher_order_weighted_db": -38.86
+          },
+          "10000Hz": {
+            "gain_err_db": -14.0102,
+            "thd_pct": 0.0,
+            "thd_db": -240.0,
+            "h2_db": null,
+            "h3_db": null,
+            "h4_10_db": null,
+            "thdn_pct": 558.8666,
+            "sinad_db": -14.95,
+            "sideband_40hz_db": -5.04,
+            "higher_order_weighted_db": -240.0
+          }
+        },
+        "level_sweep_1khz": {
+          "-24dBFS": {
+            "gain_err_db": 0.0852,
+            "thd_pct": 0.1687,
+            "thd_db": -55.46,
+            "h2_db": -56.14,
+            "h3_db": -65.48,
+            "h4_10_db": -68.8,
+            "thdn_pct": 0.5191,
+            "sinad_db": 45.69,
+            "sideband_40hz_db": -49.12,
+            "higher_order_weighted_db": -53.8
+          },
+          "-12dBFS": {
+            "gain_err_db": 0.1234,
+            "thd_pct": 0.075,
+            "thd_db": -62.5,
+            "h2_db": -62.77,
+            "h3_db": -77.07,
+            "h4_10_db": -78.58,
+            "thdn_pct": 0.5256,
+            "sinad_db": 45.59,
+            "sideband_40hz_db": -47.51,
+            "higher_order_weighted_db": -61.8
+          },
+          "-6dBFS": {
+            "gain_err_db": -0.5541,
+            "thd_pct": 0.3811,
+            "thd_db": -48.38,
+            "h2_db": -48.39,
+            "h3_db": -91.82,
+            "h4_10_db": -75.56,
+            "thdn_pct": 0.7636,
+            "sinad_db": 42.34,
+            "sideband_40hz_db": -46.19,
+            "higher_order_weighted_db": -48.33
+          },
+          "-1dBFS": {
+            "gain_err_db": -0.8352,
+            "thd_pct": 0.4575,
+            "thd_db": -46.79,
+            "h2_db": -51.45,
+            "h3_db": -49.27,
+            "h4_10_db": -57.16,
+            "thdn_pct": 0.7613,
+            "sinad_db": 42.37,
+            "sideband_40hz_db": -47.99,
+            "higher_order_weighted_db": -43.69
+          }
+        }
+      },
+      "S2_smpte_imd": {
+        "smpte_imd_pct": 115.2189,
+        "smpte_imd_db": 1.23,
+        "ratio_60_to_7k_err_db": 14.439
+      },
+      "S3_ccif_imd": {
+        "11k_12k": {
+          "ccif_d2_1khz_db": -48.51,
+          "ccif_d3_cubic_db": -1.68,
+          "ccif_total_imd_pct": 82.404,
+          "ccif_total_imd_db": -1.68
+        },
+        "6.5k_7.5k": {
+          "ccif_d2_1khz_db": -55.53,
+          "ccif_d3_cubic_db": -26.89,
+          "ccif_total_imd_pct": 4.528,
+          "ccif_total_imd_db": -26.88
+        }
+      },
+      "S4_multitone": {
+        "mtdr_db": 2.66,
+        "mtdr_distortion_floor_db": -2.66,
+        "subband_mtdr_db": {
+          "LF_30_300": 11.89,
+          "Mid_300_4k": -0.0,
+          "HF_4k_15k": -21.45
+        },
+        "crest_in_db": 12.36,
+        "crest_out_db": 15.25
+      },
+      "S5_farina_ess": {
+        "align_lag_samples": 0,
+        "si_sdr_db": 6.89,
+        "mr_stft_loss": 2.1207,
+        "fr_rel_1khz_db": {
+          "50Hz": -0.024,
+          "100Hz": 0.245,
+          "250Hz": 0.094,
+          "500Hz": 0.212,
+          "1000Hz": 0.0,
+          "2000Hz": 0.543,
+          "4000Hz": 0.263,
+          "8000Hz": -7.056,
+          "10000Hz": -7.673,
+          "12000Hz": -11.449,
+          "14000Hz": -22.518,
+          "15000Hz": -22.651
+        },
+        "flatness_100hz_12khz_pp_db": 11.992,
+        "rolloff_14khz_db": -22.518,
+        "rolloff_15khz_db": -22.651
+      },
+      "S6_transients": {
+        "align_lag_samples": 7,
+        "mean_peak_err_db": -8.25,
+        "peak_err_spread_across_40hz_phase_db": 4.975,
+        "mean_prering_vs_peak_db": -52.44,
+        "mean_postring_vs_peak_db": -55.91,
+        "si_sdr_db": -6.73,
+        "click_ratio_40hz": 0.0289
+      },
+      "S7_stereo": {
+        "lr_isolation_db": 87.47,
+        "r_silence_floor_dbfs": -97.03,
+        "antiphase_stcorr": -0.26418,
+        "antiphase_mono_null_db": -2.35,
+        "itd_target_us": 500.0,
+        "itd_measured_us": 0.0,
+        "itd_err_us": -500.0,
+        "ild_target_db": 6.0,
+        "ild_measured_db": 6.176,
+        "ild_err_db": 0.176
+      },
+      "S8_mtf": {
+        "fm_2Hz": {
+          "m_in": 0.8886,
+          "m_out": 0.8533,
+          "mtf_ratio": 0.9603
+        },
+        "fm_4Hz": {
+          "m_in": 0.8765,
+          "m_out": 0.8716,
+          "mtf_ratio": 0.9944
+        },
+        "fm_10Hz": {
+          "m_in": 0.915,
+          "m_out": 0.9051,
+          "mtf_ratio": 0.9891
+        }
+      },
+      "S10_H64a_edge_and_silence": {
+        "digital_silence": {
+          "raw": {
+            "dc_offset_dbfs": -97.11,
+            "first_20ms_rms_dbfs": -95.14,
+            "t_20_100ms_rms_dbfs": -96.62,
+            "steady_rms_dbfs": -97.03,
+            "tail_20ms_rms_dbfs": -86.8,
+            "edge_step_0_20ms_vs_steady_db": 1.89,
+            "edge_step_20_100ms_vs_0_20ms_db": -1.48,
+            "windows_10ms_dbfs": [
+              -94.14,
+              -96.44,
+              -96.5,
+              -96.25,
+              -97.04,
+              -96.82,
+              -96.6,
+              -96.68,
+              -96.35,
+              -96.8
+            ],
+            "click_ratio_40hz": 0.859
+          },
+          "latent_reflect_2f_50ms": {
+            "dc_offset_dbfs": -97.11,
+            "first_20ms_rms_dbfs": -79.75,
+            "t_20_100ms_rms_dbfs": -93.39,
+            "steady_rms_dbfs": -97.03,
+            "tail_20ms_rms_dbfs": -95.5,
+            "edge_step_0_20ms_vs_steady_db": 17.28,
+            "edge_step_20_100ms_vs_0_20ms_db": -13.64,
+            "windows_10ms_dbfs": [
+              -77.34,
+              -85.64,
+              -87.38,
+              -92.83,
+              -97.9,
+              -94.29,
+              -95.76,
+              -97.28,
+              -97.89,
+              -97.7
+            ],
+            "click_ratio_40hz": 0.8762
+          },
+          "latent_reflect_4f_100ms": {
+            "dc_offset_dbfs": -97.11,
+            "first_20ms_rms_dbfs": -73.01,
+            "t_20_100ms_rms_dbfs": -87.33,
+            "steady_rms_dbfs": -97.03,
+            "tail_20ms_rms_dbfs": -88.5,
+            "edge_step_0_20ms_vs_steady_db": 24.02,
+            "edge_step_20_100ms_vs_0_20ms_db": -14.32,
+            "windows_10ms_dbfs": [
+              -71.57,
+              -75.17,
+              -79.57,
+              -86.9,
+              -94.68,
+              -92.32,
+              -94.73,
+              -97.51,
+              -99.53,
+              -97.84
+            ],
+            "click_ratio_40hz": 0.8685
+          },
+          "preroll_zero_2f_50ms": {
+            "dc_offset_dbfs": -97.1,
+            "first_20ms_rms_dbfs": -96.79,
+            "t_20_100ms_rms_dbfs": -96.72,
+            "steady_rms_dbfs": -97.03,
+            "tail_20ms_rms_dbfs": -96.38,
+            "edge_step_0_20ms_vs_steady_db": 0.24,
+            "edge_step_20_100ms_vs_0_20ms_db": 0.07,
+            "windows_10ms_dbfs": [
+              -96.99,
+              -96.61,
+              -96.59,
+              -96.44,
+              -96.76,
+              -96.85,
+              -96.54,
+              -96.93,
+              -96.87,
+              -96.82
+            ],
+            "click_ratio_40hz": 0.8724
+          },
+          "preroll_zero_4f_100ms": {
+            "dc_offset_dbfs": -97.1,
+            "first_20ms_rms_dbfs": -96.68,
+            "t_20_100ms_rms_dbfs": -96.96,
+            "steady_rms_dbfs": -97.03,
+            "tail_20ms_rms_dbfs": -97.43,
+            "edge_step_0_20ms_vs_steady_db": 0.35,
+            "edge_step_20_100ms_vs_0_20ms_db": -0.28,
+            "windows_10ms_dbfs": [
+              -96.83,
+              -96.54,
+              -96.93,
+              -96.87,
+              -96.82,
+              -96.98,
+              -96.79,
+              -97.22,
+              -97.1,
+              -97.02
+            ],
+            "click_ratio_40hz": 0.8662
+          },
+          "preroll_reflect_4f_100ms": {
+            "dc_offset_dbfs": -97.1,
+            "first_20ms_rms_dbfs": -96.68,
+            "t_20_100ms_rms_dbfs": -96.96,
+            "steady_rms_dbfs": -97.03,
+            "tail_20ms_rms_dbfs": -97.43,
+            "edge_step_0_20ms_vs_steady_db": 0.35,
+            "edge_step_20_100ms_vs_0_20ms_db": -0.28,
+            "windows_10ms_dbfs": [
+              -96.83,
+              -96.54,
+              -96.93,
+              -96.87,
+              -96.82,
+              -96.98,
+              -96.79,
+              -97.22,
+              -97.1,
+              -97.02
+            ],
+            "click_ratio_40hz": 0.8662
+          }
+        },
+        "dither_minus70dbfs": {
+          "raw": {
+            "dc_offset_dbfs": -94.49,
+            "first_20ms_rms_dbfs": -72.6,
+            "t_20_100ms_rms_dbfs": -71.74,
+            "steady_rms_dbfs": -71.63,
+            "tail_20ms_rms_dbfs": -71.36,
+            "edge_step_0_20ms_vs_steady_db": -0.97,
+            "edge_step_20_100ms_vs_0_20ms_db": 0.86,
+            "windows_10ms_dbfs": [
+              -72.7,
+              -72.5,
+              -71.86,
+              -71.49,
+              -71.81,
+              -71.77,
+              -72.21,
+              -71.78,
+              -71.25,
+              -71.83
+            ],
+            "click_ratio_40hz": 1.14
+          },
+          "latent_reflect_2f_50ms": {
+            "dc_offset_dbfs": -94.49,
+            "first_20ms_rms_dbfs": -69.15,
+            "t_20_100ms_rms_dbfs": -71.88,
+            "steady_rms_dbfs": -71.63,
+            "tail_20ms_rms_dbfs": -71.85,
+            "edge_step_0_20ms_vs_steady_db": 2.48,
+            "edge_step_20_100ms_vs_0_20ms_db": -2.73,
+            "windows_10ms_dbfs": [
+              -67.51,
+              -71.8,
+              -72.71,
+              -70.73,
+              -72.52,
+              -71.68,
+              -72.54,
+              -71.5,
+              -71.64,
+              -72.1
+            ],
+            "click_ratio_40hz": 1.1353
+          },
+          "latent_reflect_4f_100ms": {
+            "dc_offset_dbfs": -94.49,
+            "first_20ms_rms_dbfs": -68.09,
+            "t_20_100ms_rms_dbfs": -71.15,
+            "steady_rms_dbfs": -71.63,
+            "tail_20ms_rms_dbfs": -67.29,
+            "edge_step_0_20ms_vs_steady_db": 3.54,
+            "edge_step_20_100ms_vs_0_20ms_db": -3.06,
+            "windows_10ms_dbfs": [
+              -66.77,
+              -70.01,
+              -71.06,
+              -69.95,
+              -71.1,
+              -71.02,
+              -71.85,
+              -71.33,
+              -71.34,
+              -71.86
+            ],
+            "click_ratio_40hz": 1.1449
+          },
+          "preroll_zero_2f_50ms": {
+            "dc_offset_dbfs": -94.48,
+            "first_20ms_rms_dbfs": -71.84,
+            "t_20_100ms_rms_dbfs": -71.64,
+            "steady_rms_dbfs": -71.62,
+            "tail_20ms_rms_dbfs": -71.25,
+            "edge_step_0_20ms_vs_steady_db": -0.22,
+            "edge_step_20_100ms_vs_0_20ms_db": 0.2,
+            "windows_10ms_dbfs": [
+              -71.05,
+              -72.82,
+              -71.89,
+              -71.16,
+              -71.54,
+              -71.8,
+              -71.98,
+              -71.68,
+              -71.27,
+              -71.89
+            ],
+            "click_ratio_40hz": 1.1352
+          },
+          "preroll_zero_4f_100ms": {
+            "dc_offset_dbfs": -94.49,
+            "first_20ms_rms_dbfs": -71.81,
+            "t_20_100ms_rms_dbfs": -71.68,
+            "steady_rms_dbfs": -71.63,
+            "tail_20ms_rms_dbfs": -71.34,
+            "edge_step_0_20ms_vs_steady_db": -0.18,
+            "edge_step_20_100ms_vs_0_20ms_db": 0.13,
+            "windows_10ms_dbfs": [
+              -71.07,
+              -72.7,
+              -71.74,
+              -71.2,
+              -71.61,
+              -71.73,
+              -72.11,
+              -71.81,
+              -71.34,
+              -71.95
+            ],
+            "click_ratio_40hz": 1.1442
+          },
+          "preroll_reflect_4f_100ms": {
+            "dc_offset_dbfs": -94.49,
+            "first_20ms_rms_dbfs": -72.24,
+            "t_20_100ms_rms_dbfs": -71.58,
+            "steady_rms_dbfs": -71.63,
+            "tail_20ms_rms_dbfs": -71.33,
+            "edge_step_0_20ms_vs_steady_db": -0.61,
+            "edge_step_20_100ms_vs_0_20ms_db": 0.66,
+            "windows_10ms_dbfs": [
+              -71.73,
+              -72.8,
+              -71.25,
+              -71.12,
+              -71.57,
+              -71.71,
+              -72.0,
+              -71.8,
+              -71.37,
+              -71.9
+            ],
+            "click_ratio_40hz": 1.1362
+          }
+        },
+        "room_tone_minus30dbfs": {
+          "raw": {
+            "dc_offset_dbfs": -78.52,
+            "first_20ms_rms_dbfs": -46.36,
+            "t_20_100ms_rms_dbfs": -41.67,
+            "steady_rms_dbfs": -43.73,
+            "tail_20ms_rms_dbfs": -45.31,
+            "edge_step_0_20ms_vs_steady_db": -2.63,
+            "edge_step_20_100ms_vs_0_20ms_db": 4.69,
+            "windows_10ms_dbfs": [
+              -46.3,
+              -46.41,
+              -44.59,
+              -45.01,
+              -43.04,
+              -38.4,
+              -38.36,
+              -42.42,
+              -42.99,
+              -45.12
+            ],
+            "click_ratio_40hz": 0.9573
+          },
+          "latent_reflect_2f_50ms": {
+            "dc_offset_dbfs": -78.52,
+            "first_20ms_rms_dbfs": -44.26,
+            "t_20_100ms_rms_dbfs": -42.6,
+            "steady_rms_dbfs": -43.73,
+            "tail_20ms_rms_dbfs": -47.01,
+            "edge_step_0_20ms_vs_steady_db": -0.53,
+            "edge_step_20_100ms_vs_0_20ms_db": 1.66,
+            "windows_10ms_dbfs": [
+              -43.24,
+              -45.58,
+              -46.52,
+              -45.68,
+              -45.18,
+              -39.76,
+              -39.12,
+              -42.83,
+              -43.14,
+              -45.03
+            ],
+            "click_ratio_40hz": 0.966
+          },
+          "latent_reflect_4f_100ms": {
+            "dc_offset_dbfs": -78.52,
+            "first_20ms_rms_dbfs": -43.74,
+            "t_20_100ms_rms_dbfs": -42.74,
+            "steady_rms_dbfs": -43.73,
+            "tail_20ms_rms_dbfs": -47.44,
+            "edge_step_0_20ms_vs_steady_db": -0.01,
+            "edge_step_20_100ms_vs_0_20ms_db": 1.0,
+            "windows_10ms_dbfs": [
+              -42.85,
+              -44.87,
+              -46.88,
+              -45.6,
+              -45.35,
+              -39.95,
+              -39.43,
+              -42.9,
+              -43.03,
+              -44.95
+            ],
+            "click_ratio_40hz": 0.9674
+          },
+          "preroll_zero_2f_50ms": {
+            "dc_offset_dbfs": -78.4,
+            "first_20ms_rms_dbfs": -45.93,
+            "t_20_100ms_rms_dbfs": -41.83,
+            "steady_rms_dbfs": -43.73,
+            "tail_20ms_rms_dbfs": -44.77,
+            "edge_step_0_20ms_vs_steady_db": -2.2,
+            "edge_step_20_100ms_vs_0_20ms_db": 4.1,
+            "windows_10ms_dbfs": [
+              -46.01,
+              -45.85,
+              -45.25,
+              -45.01,
+              -43.32,
+              -38.42,
+              -38.63,
+              -42.46,
+              -43.33,
+              -44.85
+            ],
+            "click_ratio_40hz": 0.9617
+          },
+          "preroll_zero_4f_100ms": {
+            "dc_offset_dbfs": -78.39,
+            "first_20ms_rms_dbfs": -45.89,
+            "t_20_100ms_rms_dbfs": -41.8,
+            "steady_rms_dbfs": -43.73,
+            "tail_20ms_rms_dbfs": -44.6,
+            "edge_step_0_20ms_vs_steady_db": -2.16,
+            "edge_step_20_100ms_vs_0_20ms_db": 4.09,
+            "windows_10ms_dbfs": [
+              -45.97,
+              -45.82,
+              -44.85,
+              -45.19,
+              -43.36,
+              -38.44,
+              -38.57,
+              -42.43,
+              -43.24,
+              -44.87
+            ],
+            "click_ratio_40hz": 0.9607
+          },
+          "preroll_reflect_4f_100ms": {
+            "dc_offset_dbfs": -78.45,
+            "first_20ms_rms_dbfs": -46.15,
+            "t_20_100ms_rms_dbfs": -42.22,
+            "steady_rms_dbfs": -43.72,
+            "tail_20ms_rms_dbfs": -44.7,
+            "edge_step_0_20ms_vs_steady_db": -2.43,
+            "edge_step_20_100ms_vs_0_20ms_db": 3.93,
+            "windows_10ms_dbfs": [
+              -45.77,
+              -46.58,
+              -45.75,
+              -45.74,
+              -44.29,
+              -38.82,
+              -38.91,
+              -42.9,
+              -43.18,
+              -45.19
+            ],
+            "click_ratio_40hz": 0.961
+          }
+        }
+      }
+    },
+    "bf16": {
+      "S1_sine": {
+        "freq_sweep_minus6dbfs": {
+          "100Hz": {
+            "gain_err_db": -0.0908,
+            "thd_pct": 1.4071,
+            "thd_db": -37.03,
+            "h2_db": -38.63,
+            "h3_db": -43.39,
+            "h4_10_db": -48.22,
+            "thdn_pct": 1.8611,
+            "sinad_db": 34.6,
+            "sideband_40hz_db": -47.71,
+            "higher_order_weighted_db": -35.0
+          },
+          "440Hz": {
+            "gain_err_db": 0.2416,
+            "thd_pct": 0.2657,
+            "thd_db": -51.51,
+            "h2_db": -55.36,
+            "h3_db": -56.64,
+            "h4_10_db": -57.03,
+            "thdn_pct": 0.9325,
+            "sinad_db": 40.61,
+            "sideband_40hz_db": -42.4,
+            "higher_order_weighted_db": -47.48
+          },
+          "1000Hz": {
+            "gain_err_db": -0.1828,
+            "thd_pct": 0.4132,
+            "thd_db": -47.68,
+            "h2_db": -48.15,
+            "h3_db": -58.51,
+            "h4_10_db": -64.65,
+            "thdn_pct": 1.3597,
+            "sinad_db": 37.33,
+            "sideband_40hz_db": -38.83,
+            "higher_order_weighted_db": -46.69
+          },
+          "4000Hz": {
+            "gain_err_db": -5.4418,
+            "thd_pct": 1.564,
+            "thd_db": -36.12,
+            "h2_db": -36.12,
+            "h3_db": -81.45,
+            "h4_10_db": null,
+            "thdn_pct": 12.6094,
+            "sinad_db": 17.99,
+            "sideband_40hz_db": -19.31,
+            "higher_order_weighted_db": -36.12
+          },
+          "10000Hz": {
+            "gain_err_db": -13.7964,
+            "thd_pct": 0.0,
+            "thd_db": -240.0,
+            "h2_db": null,
+            "h3_db": null,
+            "h4_10_db": null,
+            "thdn_pct": 530.4328,
+            "sinad_db": -14.49,
+            "sideband_40hz_db": -3.26,
+            "higher_order_weighted_db": -240.0
+          }
+        },
+        "level_sweep_1khz": {
+          "-24dBFS": {
+            "gain_err_db": 0.2285,
+            "thd_pct": 0.2326,
+            "thd_db": -52.67,
+            "h2_db": -65.14,
+            "h3_db": -60.81,
+            "h4_10_db": -53.69,
+            "thdn_pct": 0.9359,
+            "sinad_db": 40.58,
+            "sideband_40hz_db": -44.51,
+            "higher_order_weighted_db": -45.35
+          },
+          "-12dBFS": {
+            "gain_err_db": 0.0506,
+            "thd_pct": 0.1714,
+            "thd_db": -55.32,
+            "h2_db": -57.49,
+            "h3_db": -62.78,
+            "h4_10_db": -62.02,
+            "thdn_pct": 0.9209,
+            "sinad_db": 40.72,
+            "sideband_40hz_db": -42.69,
+            "higher_order_weighted_db": -51.71
+          },
+          "-6dBFS": {
+            "gain_err_db": -0.1828,
+            "thd_pct": 0.4132,
+            "thd_db": -47.68,
+            "h2_db": -48.15,
+            "h3_db": -58.51,
+            "h4_10_db": -64.65,
+            "thdn_pct": 1.3597,
+            "sinad_db": 37.33,
+            "sideband_40hz_db": -38.83,
+            "higher_order_weighted_db": -46.69
+          },
+          "-1dBFS": {
+            "gain_err_db": -0.7134,
+            "thd_pct": 0.5122,
+            "thd_db": -45.81,
+            "h2_db": -49.75,
+            "h3_db": -48.56,
+            "h4_10_db": -57.66,
+            "thdn_pct": 1.0592,
+            "sinad_db": 39.5,
+            "sideband_40hz_db": -43.82,
+            "higher_order_weighted_db": -42.79
+          }
+        }
+      },
+      "S2_smpte_imd": {
+        "smpte_imd_pct": 80.9455,
+        "smpte_imd_db": -1.84,
+        "ratio_60_to_7k_err_db": 13.274
+      },
+      "S3_ccif_imd": {
+        "11k_12k": {
+          "ccif_d2_1khz_db": -45.67,
+          "ccif_d3_cubic_db": -6.36,
+          "ccif_total_imd_pct": 48.0889,
+          "ccif_total_imd_db": -6.36
+        },
+        "6.5k_7.5k": {
+          "ccif_d2_1khz_db": -52.79,
+          "ccif_d3_cubic_db": -26.98,
+          "ccif_total_imd_pct": 4.4838,
+          "ccif_total_imd_db": -26.97
+        }
+      },
+      "S4_multitone": {
+        "mtdr_db": 2.56,
+        "mtdr_distortion_floor_db": -2.56,
+        "subband_mtdr_db": {
+          "LF_30_300": 11.52,
+          "Mid_300_4k": -0.02,
+          "HF_4k_15k": -21.12
+        },
+        "crest_in_db": 12.36,
+        "crest_out_db": 15.28
+      },
+      "S5_farina_ess": {
+        "align_lag_samples": 0,
+        "si_sdr_db": 6.98,
+        "mr_stft_loss": 3.7788,
+        "fr_rel_1khz_db": {
+          "50Hz": 0.0,
+          "100Hz": 0.101,
+          "250Hz": 0.066,
+          "500Hz": 0.212,
+          "1000Hz": 0.0,
+          "2000Hz": 0.364,
+          "4000Hz": 0.292,
+          "8000Hz": -7.315,
+          "10000Hz": -7.988,
+          "12000Hz": -11.75,
+          "14000Hz": -22.287,
+          "15000Hz": -22.204
+        },
+        "flatness_100hz_12khz_pp_db": 12.114,
+        "rolloff_14khz_db": -22.287,
+        "rolloff_15khz_db": -22.204
+      },
+      "S6_transients": {
+        "align_lag_samples": 7,
+        "mean_peak_err_db": -8.258,
+        "peak_err_spread_across_40hz_phase_db": 4.997,
+        "mean_prering_vs_peak_db": -50.08,
+        "mean_postring_vs_peak_db": -53.03,
+        "si_sdr_db": -6.86,
+        "click_ratio_40hz": 0.7696
+      },
+      "S7_stereo": {
+        "lr_isolation_db": 59.72,
+        "r_silence_floor_dbfs": -68.91,
+        "antiphase_stcorr": -0.26053,
+        "antiphase_mono_null_db": -2.32,
+        "itd_target_us": 500.0,
+        "itd_measured_us": 500.0,
+        "itd_err_us": 0.0,
+        "ild_target_db": 6.0,
+        "ild_measured_db": 6.227,
+        "ild_err_db": 0.227
+      },
+      "S8_mtf": {
+        "fm_2Hz": {
+          "m_in": 0.8886,
+          "m_out": 0.8587,
+          "mtf_ratio": 0.9664
+        },
+        "fm_4Hz": {
+          "m_in": 0.8765,
+          "m_out": 0.8746,
+          "mtf_ratio": 0.9978
+        },
+        "fm_10Hz": {
+          "m_in": 0.915,
+          "m_out": 0.9088,
+          "mtf_ratio": 0.9933
+        }
+      },
+      "S10_H64a_edge_and_silence": {
+        "digital_silence": {
+          "raw": {
+            "dc_offset_dbfs": -101.37,
+            "first_20ms_rms_dbfs": -69.03,
+            "t_20_100ms_rms_dbfs": -69.46,
+            "steady_rms_dbfs": -68.91,
+            "tail_20ms_rms_dbfs": -69.06,
+            "edge_step_0_20ms_vs_steady_db": -0.12,
+            "edge_step_20_100ms_vs_0_20ms_db": -0.43,
+            "windows_10ms_dbfs": [
+              -69.4,
+              -68.69,
+              -69.29,
+              -70.55,
+              -69.2,
+              -68.96,
+              -69.59,
+              -69.39,
+              -69.9,
+              -69.03
+            ],
+            "click_ratio_40hz": 1.011
+          },
+          "latent_reflect_2f_50ms": {
+            "dc_offset_dbfs": -101.46,
+            "first_20ms_rms_dbfs": -70.14,
+            "t_20_100ms_rms_dbfs": -69.34,
+            "steady_rms_dbfs": -68.92,
+            "tail_20ms_rms_dbfs": -69.48,
+            "edge_step_0_20ms_vs_steady_db": -1.22,
+            "edge_step_20_100ms_vs_0_20ms_db": 0.8,
+            "windows_10ms_dbfs": [
+              -70.13,
+              -70.15,
+              -69.0,
+              -67.24,
+              -70.1,
+              -70.46,
+              -70.08,
+              -71.46,
+              -68.55,
+              -69.2
+            ],
+            "click_ratio_40hz": 0.9987
+          },
+          "latent_reflect_4f_100ms": {
+            "dc_offset_dbfs": -101.43,
+            "first_20ms_rms_dbfs": -69.05,
+            "t_20_100ms_rms_dbfs": -69.45,
+            "steady_rms_dbfs": -68.92,
+            "tail_20ms_rms_dbfs": -71.39,
+            "edge_step_0_20ms_vs_steady_db": -0.13,
+            "edge_step_20_100ms_vs_0_20ms_db": -0.4,
+            "windows_10ms_dbfs": [
+              -68.25,
+              -70.03,
+              -70.49,
+              -69.34,
+              -69.0,
+              -69.63,
+              -69.53,
+              -70.38,
+              -68.8,
+              -68.78
+            ],
+            "click_ratio_40hz": 1.0059
+          },
+          "preroll_zero_2f_50ms": {
+            "dc_offset_dbfs": -100.91,
+            "first_20ms_rms_dbfs": -69.26,
+            "t_20_100ms_rms_dbfs": -69.13,
+            "steady_rms_dbfs": -68.92,
+            "tail_20ms_rms_dbfs": -70.32,
+            "edge_step_0_20ms_vs_steady_db": -0.34,
+            "edge_step_20_100ms_vs_0_20ms_db": 0.13,
+            "windows_10ms_dbfs": [
+              -68.96,
+              -69.59,
+              -69.39,
+              -69.9,
+              -69.03,
+              -68.98,
+              -68.48,
+              -69.13,
+              -69.16,
+              -69.07
+            ],
+            "click_ratio_40hz": 1.0059
+          },
+          "preroll_zero_4f_100ms": {
+            "dc_offset_dbfs": -101.07,
+            "first_20ms_rms_dbfs": -68.72,
+            "t_20_100ms_rms_dbfs": -68.97,
+            "steady_rms_dbfs": -68.92,
+            "tail_20ms_rms_dbfs": -70.49,
+            "edge_step_0_20ms_vs_steady_db": 0.2,
+            "edge_step_20_100ms_vs_0_20ms_db": -0.25,
+            "windows_10ms_dbfs": [
+              -68.98,
+              -68.48,
+              -69.13,
+              -69.16,
+              -69.07,
+              -68.99,
+              -68.63,
+              -68.75,
+              -69.24,
+              -68.81
+            ],
+            "click_ratio_40hz": 1.0132
+          },
+          "preroll_reflect_4f_100ms": {
+            "dc_offset_dbfs": -101.07,
+            "first_20ms_rms_dbfs": -68.72,
+            "t_20_100ms_rms_dbfs": -68.97,
+            "steady_rms_dbfs": -68.92,
+            "tail_20ms_rms_dbfs": -70.49,
+            "edge_step_0_20ms_vs_steady_db": 0.2,
+            "edge_step_20_100ms_vs_0_20ms_db": -0.25,
+            "windows_10ms_dbfs": [
+              -68.98,
+              -68.48,
+              -69.13,
+              -69.16,
+              -69.07,
+              -68.99,
+              -68.63,
+              -68.75,
+              -69.24,
+              -68.81
+            ],
+            "click_ratio_40hz": 1.0132
+          }
+        },
+        "dither_minus70dbfs": {
+          "raw": {
+            "dc_offset_dbfs": -88.13,
+            "first_20ms_rms_dbfs": -69.81,
+            "t_20_100ms_rms_dbfs": -69.44,
+            "steady_rms_dbfs": -69.42,
+            "tail_20ms_rms_dbfs": -69.23,
+            "edge_step_0_20ms_vs_steady_db": -0.39,
+            "edge_step_20_100ms_vs_0_20ms_db": 0.37,
+            "windows_10ms_dbfs": [
+              -70.04,
+              -69.6,
+              -69.44,
+              -68.68,
+              -69.58,
+              -69.68,
+              -70.46,
+              -69.54,
+              -68.72,
+              -69.65
+            ],
+            "click_ratio_40hz": 1.1257
+          },
+          "latent_reflect_2f_50ms": {
+            "dc_offset_dbfs": -88.11,
+            "first_20ms_rms_dbfs": -68.02,
+            "t_20_100ms_rms_dbfs": -69.88,
+            "steady_rms_dbfs": -69.43,
+            "tail_20ms_rms_dbfs": -69.04,
+            "edge_step_0_20ms_vs_steady_db": 1.41,
+            "edge_step_20_100ms_vs_0_20ms_db": -1.86,
+            "windows_10ms_dbfs": [
+              -66.95,
+              -69.44,
+              -70.66,
+              -68.79,
+              -70.53,
+              -69.41,
+              -70.57,
+              -69.89,
+              -69.69,
+              -69.83
+            ],
+            "click_ratio_40hz": 1.1312
+          },
+          "latent_reflect_4f_100ms": {
+            "dc_offset_dbfs": -88.1,
+            "first_20ms_rms_dbfs": -67.41,
+            "t_20_100ms_rms_dbfs": -69.35,
+            "steady_rms_dbfs": -69.43,
+            "tail_20ms_rms_dbfs": -66.49,
+            "edge_step_0_20ms_vs_steady_db": 2.02,
+            "edge_step_20_100ms_vs_0_20ms_db": -1.94,
+            "windows_10ms_dbfs": [
+              -66.26,
+              -68.97,
+              -69.9,
+              -68.46,
+              -69.37,
+              -69.6,
+              -69.56,
+              -69.41,
+              -68.9,
+              -69.77
+            ],
+            "click_ratio_40hz": 1.095
+          },
+          "preroll_zero_2f_50ms": {
+            "dc_offset_dbfs": -88.03,
+            "first_20ms_rms_dbfs": -69.09,
+            "t_20_100ms_rms_dbfs": -69.34,
+            "steady_rms_dbfs": -69.41,
+            "tail_20ms_rms_dbfs": -68.64,
+            "edge_step_0_20ms_vs_steady_db": 0.32,
+            "edge_step_20_100ms_vs_0_20ms_db": -0.25,
+            "windows_10ms_dbfs": [
+              -68.25,
+              -70.14,
+              -68.88,
+              -68.23,
+              -69.3,
+              -69.82,
+              -69.86,
+              -69.5,
+              -69.24,
+              -70.22
+            ],
+            "click_ratio_40hz": 1.0918
+          },
+          "preroll_zero_4f_100ms": {
+            "dc_offset_dbfs": -87.95,
+            "first_20ms_rms_dbfs": -69.04,
+            "t_20_100ms_rms_dbfs": -69.72,
+            "steady_rms_dbfs": -69.39,
+            "tail_20ms_rms_dbfs": -68.22,
+            "edge_step_0_20ms_vs_steady_db": 0.35,
+            "edge_step_20_100ms_vs_0_20ms_db": -0.68,
+            "windows_10ms_dbfs": [
+              -68.07,
+              -70.3,
+              -69.0,
+              -69.25,
+              -70.19,
+              -69.61,
+              -70.27,
+              -69.75,
+              -69.5,
+              -70.39
+            ],
+            "click_ratio_40hz": 1.0771
+          },
+          "preroll_reflect_4f_100ms": {
+            "dc_offset_dbfs": -88.07,
+            "first_20ms_rms_dbfs": -70.02,
+            "t_20_100ms_rms_dbfs": -69.42,
+            "steady_rms_dbfs": -69.4,
+            "tail_20ms_rms_dbfs": -69.67,
+            "edge_step_0_20ms_vs_steady_db": -0.62,
+            "edge_step_20_100ms_vs_0_20ms_db": 0.6,
+            "windows_10ms_dbfs": [
+              -69.85,
+              -70.19,
+              -69.22,
+              -68.81,
+              -69.25,
+              -69.43,
+              -70.05,
+              -69.42,
+              -69.08,
+              -70.33
+            ],
+            "click_ratio_40hz": 1.0925
+          }
+        },
+        "room_tone_minus30dbfs": {
+          "raw": {
+            "dc_offset_dbfs": -78.45,
+            "first_20ms_rms_dbfs": -46.5,
+            "t_20_100ms_rms_dbfs": -41.78,
+            "steady_rms_dbfs": -43.85,
+            "tail_20ms_rms_dbfs": -45.45,
+            "edge_step_0_20ms_vs_steady_db": -2.65,
+            "edge_step_20_100ms_vs_0_20ms_db": 4.72,
+            "windows_10ms_dbfs": [
+              -46.43,
+              -46.56,
+              -44.74,
+              -45.25,
+              -43.17,
+              -38.46,
+              -38.36,
+              -42.59,
+              -43.29,
+              -45.39
+            ],
+            "click_ratio_40hz": 0.9653
+          },
+          "latent_reflect_2f_50ms": {
+            "dc_offset_dbfs": -78.46,
+            "first_20ms_rms_dbfs": -44.44,
+            "t_20_100ms_rms_dbfs": -42.74,
+            "steady_rms_dbfs": -43.85,
+            "tail_20ms_rms_dbfs": -47.12,
+            "edge_step_0_20ms_vs_steady_db": -0.59,
+            "edge_step_20_100ms_vs_0_20ms_db": 1.7,
+            "windows_10ms_dbfs": [
+              -43.44,
+              -45.76,
+              -46.7,
+              -45.91,
+              -45.45,
+              -39.9,
+              -39.18,
+              -42.93,
+              -43.3,
+              -45.31
+            ],
+            "click_ratio_40hz": 0.9624
+          },
+          "latent_reflect_4f_100ms": {
+            "dc_offset_dbfs": -78.47,
+            "first_20ms_rms_dbfs": -43.92,
+            "t_20_100ms_rms_dbfs": -42.87,
+            "steady_rms_dbfs": -43.85,
+            "tail_20ms_rms_dbfs": -47.55,
+            "edge_step_0_20ms_vs_steady_db": -0.07,
+            "edge_step_20_100ms_vs_0_20ms_db": 1.05,
+            "windows_10ms_dbfs": [
+              -43.08,
+              -44.97,
+              -47.0,
+              -45.79,
+              -45.63,
+              -40.04,
+              -39.52,
+              -43.02,
+              -43.17,
+              -45.2
+            ],
+            "click_ratio_40hz": 0.9651
+          },
+          "preroll_zero_2f_50ms": {
+            "dc_offset_dbfs": -78.49,
+            "first_20ms_rms_dbfs": -46.01,
+            "t_20_100ms_rms_dbfs": -41.95,
+            "steady_rms_dbfs": -43.86,
+            "tail_20ms_rms_dbfs": -44.81,
+            "edge_step_0_20ms_vs_steady_db": -2.15,
+            "edge_step_20_100ms_vs_0_20ms_db": 4.06,
+            "windows_10ms_dbfs": [
+              -46.06,
+              -45.97,
+              -45.47,
+              -45.28,
+              -43.46,
+              -38.51,
+              -38.74,
+              -42.52,
+              -43.46,
+              -45.06
+            ],
+            "click_ratio_40hz": 0.9508
+          },
+          "preroll_zero_4f_100ms": {
+            "dc_offset_dbfs": -78.51,
+            "first_20ms_rms_dbfs": -46.1,
+            "t_20_100ms_rms_dbfs": -41.88,
+            "steady_rms_dbfs": -43.86,
+            "tail_20ms_rms_dbfs": -44.68,
+            "edge_step_0_20ms_vs_steady_db": -2.24,
+            "edge_step_20_100ms_vs_0_20ms_db": 4.22,
+            "windows_10ms_dbfs": [
+              -46.22,
+              -45.97,
+              -44.99,
+              -45.37,
+              -43.52,
+              -38.5,
+              -38.57,
+              -42.45,
+              -43.43,
+              -45.01
+            ],
+            "click_ratio_40hz": 0.9503
+          },
+          "preroll_reflect_4f_100ms": {
+            "dc_offset_dbfs": -78.57,
+            "first_20ms_rms_dbfs": -46.27,
+            "t_20_100ms_rms_dbfs": -42.35,
+            "steady_rms_dbfs": -43.84,
+            "tail_20ms_rms_dbfs": -44.8,
+            "edge_step_0_20ms_vs_steady_db": -2.43,
+            "edge_step_20_100ms_vs_0_20ms_db": 3.92,
+            "windows_10ms_dbfs": [
+              -45.88,
+              -46.7,
+              -46.03,
+              -45.91,
+              -44.46,
+              -38.92,
+              -39.05,
+              -42.94,
+              -43.3,
+              -45.33
+            ],
+            "click_ratio_40hz": 0.9465
+          }
+        }
+      }
+    }
+  }
+}

@@ -29,6 +29,7 @@
 ```text
 h3-audio-explorations/
 ├── README.md                                  # This overview
+├── TODO.md                                    # Prioritized active research TODO & Sprint A/B/C/D execution tracker
 ├── AGENTS.md                                  # Research & measurement invariants (pre-AAC FLAC, -23 LUFS, SFX gate, /mnt/weights hygiene)
 ├── THANKS.md                                  # Full external attributions, community repos & IEC/AES/ITU/Klippel standards
 ├── research/
