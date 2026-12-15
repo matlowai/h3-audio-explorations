@@ -1,0 +1,71 @@
+{
+  "description": "Pointers to heavy audio/video renders, lossless FLAC/WAV archives, latent caches, and checkpoints stored outside git on /mnt/weights (and archival lab directories).",
+  "updated": "2026-12-14",
+  "working_output_root": "/mnt/weights/ai/h3_audio_explorations",
+  "historical_media_roots": {
+    "era1_voice_lab_and_radio_drama": {
+      "notes_root": "/mnt/work/ai/apps/ComfyUI-ModelCatalog/.claude/skills/",
+      "longform_notes": "/mnt/work/ai/apps/h3-longform/notes/",
+      "chatlab_server": "/mnt/work/ai/apps/h3-longform/chatlab/server.py"
+    },
+    "era2_derope_dialogue_repro_2026_08_17": {
+      "path": "/mnt/work/ai/artifacts/H3_DEROPE_DIALOGUE_NASTY_REPRO_FOR_AIMATLOW",
+      "contents": "5-arm DeRoPE dialogue repro clips, workflows, README_FIRST.txt"
+    },
+    "era3_village_zero_tts_bakeoff_2026_09_06": {
+      "raw_h3_voice_jobs": "/mnt/weights/ai/tts-bakeoff/h3-voice-api-data",
+      "results_dir": "/mnt/work/AI/embodied-run/village-zero-tts-bakeoff/results/2026-09-06T23-40-46"
+    },
+    "era3_pika_music_suppression_2026_10_29": {
+      "path": "/mnt/weights/ai/pika-h3-flex-notes",
+      "contents": "non_diegetic_music: N/A dial sweep logs and spellblade_music_spectro.png"
+    },
+    "era5_pre_audit_waves_and_720p_showcases_2026_12_01": {
+      "root": "/mnt/weights/ai/datasets/h3_motion_clock_phase2",
+      "subdirs": [
+        "track12_stage1_probe",
+        "wave2_audio_xray",
+        "wave36_campaign",
+        "wave7_grand_combo",
+        "wave8a_audio_sampler_lab",
+        "wave8b_track3_gate",
+        "showcase_720p_champions",
+        "showcase_720p_ultimate_v2"
+      ]
+    },
+    "era5_calibrated_oracle_n20_and_sync_2026_12_03": {
+      "root": "/mnt/weights/ai/datasets/h3_motion_clock_phase2/overnight_v2",
+      "gpu0_oracle_360_clips": "/mnt/weights/ai/datasets/h3_motion_clock_phase2/overnight_v2/gpu0_audio_oracle",
+      "blind_ab_pack": "/mnt/weights/ai/datasets/h3_motion_clock_phase2/overnight_v2/gpu0_audio_oracle/blind_ab_pack",
+      "discord_3way_reels": "/mnt/weights/ai/datasets/h3_motion_clock_phase2/overnight_v2/gpu0_audio_oracle/reels_hf_discord/side_by_side_3way_with_gold",
+      "guitar_av_sync_lab": "/mnt/weights/ai/datasets/h3_motion_clock_phase2/overnight_v2/guitar_av_sync_lab",
+      "dialog_rain_interleaved": "/mnt/weights/ai/datasets/h3_motion_clock_phase2/overnight_v2/dialog_rain_interleaved_lab",
+      "multirate_av_shootout": "/mnt/weights/ai/datasets/h3_motion_clock_phase2/overnight_v2/multirate_av_shootout",
+      "overnight_v3_mfsr_and_clicks": "/mnt/weights/ai/datasets/h3_motion_clock_phase2/overnight_v3"
+    },
+    "era6_mech_interp_and_3seed_sfx_2026_12_04": {
+      "xray_atlas": "/mnt/weights/ai/datasets/h3_motion_clock_phase2/mech_interp_xray",
+      "interventions": "/mnt/weights/ai/datasets/h3_motion_clock_phase2/mech_interp_interventions",
+      "three_seed_and_sfx_gate": "/mnt/weights/ai/datasets/h3_motion_clock_phase2/mech_interp_3seed"
+    },
+    "era6_detangle_adaln_and_ltx25_audio_2026_12_10": {
+      "exp6_h3_weight_mi": "/mnt/weights/ai/detangle-turbo-basins/exp6_h3_mi",
+      "exp43_ltx25_basins": "/mnt/weights/ai/detangle-turbo-basins/exp43_ltx25_22b_live_basins",
+      "exp44_ltx25_2d_audio_ood12": "/mnt/weights/ai/detangle-turbo-basins/exp44_ltx25_2d_audio_ood12",
+      "exp68_h3_mini_jerk_guide_v2": "/mnt/weights/ai/detangle-turbo-basins/exp68_h3_mini_jerk_guide_v2"
+    },
+    "era7_platos_key_and_part2_bakeoff_2026_12_14": {
+      "exp_d_timeshift_wavs": "/mnt/weights/ai/platos_key_h3_pilot/overnight_20261214/exp_d_timeshift_audio",
+      "part2_34_lossless_wavs": "/mnt/weights/ai/platos_key_h3_pilot/overnight_part2_20261214/audio",
+      "part2_metrics": "/mnt/weights/ai/platos_key_h3_pilot/overnight_part2_20261214/metrics",
+      "part2_strips": "/mnt/weights/ai/platos_key_h3_pilot/overnight_part2_20261214/strips"
+    }
+  },
+  "model_checkpoints_and_venvs": {
+    "minimax_h3_package": "/mnt/weights/ai/model-packages/minimax/minimax-h3",
+    "eval_venv_audio_meter_v2": "/mnt/weights/ai/datasets/h3_motion_clock_phase2/eval_venv/bin/python",
+    "musubi_tuner_venv": "/mnt/work/AI/musubi-tuner/.venv/bin/python",
+    "comfyui_venv": "/mnt/work/ai/venvs/comfyui-cu132/bin/python",
+    "external_audiorefine_node": "/mnt/work/ai/apps/ComfyUI/custom_nodes/ComfyUI-H3-AudioRefine"
+  }
+}

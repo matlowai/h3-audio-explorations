@@ -1,0 +1,160 @@
+{
+  "runtime_s": 575.6,
+  "xray_mean_by_window": {
+    "B00-04": 0.3154,
+    "B05-09": 0.10994,
+    "B10-14": 0.15782,
+    "B15-19": 0.15305,
+    "B20-24": 0.14989,
+    "B25-29": 0.20973,
+    "B30-34": 0.1796,
+    "B35-39": 0.10674,
+    "B40-44": 0.06538,
+    "B45-49": 0.01411
+  },
+  "xray_rows": [
+    {
+      "id": "p5b_bottlebreak",
+      "audio_rel_l2_by_window": {
+        "B00-04": 0.30473,
+        "B05-09": 0.1228,
+        "B10-14": 0.22401,
+        "B15-19": 0.14481,
+        "B20-24": 0.12872,
+        "B25-29": 0.23508,
+        "B30-34": 0.18438,
+        "B35-39": 0.10581,
+        "B40-44": 0.06846,
+        "B45-49": 0.01585
+      }
+    },
+    {
+      "id": "p5b_windowcrash",
+      "audio_rel_l2_by_window": {
+        "B00-04": 0.35817,
+        "B05-09": 0.06282,
+        "B10-14": 0.11987,
+        "B15-19": 0.17352,
+        "B20-24": 0.202,
+        "B25-29": 0.24164,
+        "B30-34": 0.13291,
+        "B35-39": 0.12112,
+        "B40-44": 0.06682,
+        "B45-49": 0.01376
+      }
+    },
+    {
+      "id": "p5b_droneimpact",
+      "audio_rel_l2_by_window": {
+        "B00-04": 0.28329,
+        "B05-09": 0.14421,
+        "B10-14": 0.12958,
+        "B15-19": 0.14083,
+        "B20-24": 0.11896,
+        "B25-29": 0.15248,
+        "B30-34": 0.2215,
+        "B35-39": 0.0933,
+        "B40-44": 0.06086,
+        "B45-49": 0.01271
+      }
+    }
+  ],
+  "timeshift_rows": [
+    {
+      "id": "p5b_bottlebreak",
+      "expected_shift_s_for_5lat": 0.691,
+      "arms": {
+        "shift_0": {
+          "peak_s": 0.475,
+          "centroid_s": 1.071,
+          "rms_overall": 0.10549,
+          "peak_rms_50ms": 0.33101
+        },
+        "shift_plus5": {
+          "peak_s": 1.175,
+          "centroid_s": 1.29,
+          "rms_overall": 0.14362,
+          "peak_rms_50ms": 0.37038
+        },
+        "shift_minus5": {
+          "peak_s": 0.725,
+          "centroid_s": 1.318,
+          "rms_overall": 0.10841,
+          "peak_rms_50ms": 0.19897
+        },
+        "wrong_clip": {
+          "peak_s": 1.625,
+          "centroid_s": 1.355,
+          "rms_overall": 0.10719,
+          "peak_rms_50ms": 0.21964
+        }
+      },
+      "peak_delta_plus5_s": 0.7,
+      "peak_delta_minus5_s": 0.25
+    },
+    {
+      "id": "p5b_windowcrash",
+      "expected_shift_s_for_5lat": 0.691,
+      "arms": {
+        "shift_0": {
+          "peak_s": 0.525,
+          "centroid_s": 1.259,
+          "rms_overall": 0.24155,
+          "peak_rms_50ms": 0.41112
+        },
+        "shift_plus5": {
+          "peak_s": 1.175,
+          "centroid_s": 1.417,
+          "rms_overall": 0.2446,
+          "peak_rms_50ms": 0.40686
+        },
+        "shift_minus5": {
+          "peak_s": 1.275,
+          "centroid_s": 1.184,
+          "rms_overall": 0.25055,
+          "peak_rms_50ms": 0.42668
+        },
+        "wrong_clip": {
+          "peak_s": 1.625,
+          "centroid_s": 1.355,
+          "rms_overall": 0.10719,
+          "peak_rms_50ms": 0.21964
+        }
+      },
+      "peak_delta_plus5_s": 0.65,
+      "peak_delta_minus5_s": 0.75
+    },
+    {
+      "id": "p5b_droneimpact",
+      "expected_shift_s_for_5lat": 0.691,
+      "arms": {
+        "shift_0": {
+          "peak_s": 1.175,
+          "centroid_s": 0.97,
+          "rms_overall": 0.19461,
+          "peak_rms_50ms": 0.35443
+        },
+        "shift_plus5": {
+          "peak_s": 1.625,
+          "centroid_s": 1.396,
+          "rms_overall": 0.06756,
+          "peak_rms_50ms": 0.27733
+        },
+        "shift_minus5": {
+          "peak_s": 0.525,
+          "centroid_s": 0.906,
+          "rms_overall": 0.1899,
+          "peak_rms_50ms": 0.39081
+        },
+        "wrong_clip": {
+          "peak_s": 1.625,
+          "centroid_s": 1.355,
+          "rms_overall": 0.10719,
+          "peak_rms_50ms": 0.21964
+        }
+      },
+      "peak_delta_plus5_s": 0.45,
+      "peak_delta_minus5_s": -0.65
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "total_time_s": 1226.2,
+  "dim_video": 4096,
+  "dim_audio": 2048,
+  "part_a_2d_grid": {
+    "clockmaker_vid": {
+      "grid16_dino": 14.1,
+      "grid16_pat": 16.72,
+      "grid16_lum": 1.28,
+      "early_row_pat": 16.83,
+      "late_col_pat": 15.15,
+      "early_row_lum": 1.25,
+      "late_col_lum": 0.97,
+      "lap_rms": 15.48
+    },
+    "knight_vid": {
+      "grid16_dino": 3.95,
+      "grid16_pat": 22.47,
+      "grid16_lum": 2.62,
+      "early_row_pat": 22.51,
+      "late_col_pat": 19.89,
+      "early_row_lum": 2.56,
+      "late_col_lum": 1.64,
+      "lap_rms": 14.22
+    }
+  },
+  "part_a_joint_av": {
+    "clockmaker_vid": {
+      "video_only_c0_vs_c7": {
+        "dino_div": 16.01,
+        "patch_div": 14.62,
+        "lum_div": 1.18,
+        "audio_spec_div": 3.82,
+        "rms_db_pair": [
+          -53.31,
+          -51.92
+        ]
+      },
+      "audio_only_c0_vs_c7": {
+        "dino_div": 11.31,
+        "patch_div": 8.87,
+        "lum_div": 0.63,
+        "audio_spec_div": 1.65,
+        "rms_db_pair": [
+          -50.33,
+          -52.63
+        ]
+      },
+      "joint_av_c0_vs_c7": {
+        "dino_div": 13.21,
+        "patch_div": 16.41,
+        "lum_div": 1.52,
+        "audio_spec_div": 3.24,
+        "rms_db_pair": [
+          -51.79,
+          -52.58
+        ]
+      }
+    },
+    "knight_vid": {
+      "video_only_c0_vs_c7": {
+        "dino_div": 5.89,
+        "patch_div": 32.05,
+        "lum_div": 5.23,
+        "audio_spec_div": 6.11,
+        "rms_db_pair": [
+          -28.59,
+          -28.72
+        ]
+      },
+      "audio_only_c0_vs_c7": {
+        "dino_div": 1.52,
+        "patch_div": 9.86,
+        "lum_div": 0.26,
+        "audio_spec_div": 3.67,
+        "rms_db_pair": [
+          -25.63,
+          -29.15
+        ]
+      },
+      "joint_av_c0_vs_c7": {
+        "dino_div": 7.47,
+        "patch_div": 30.96,
+        "lum_div": 4.62,
+        "audio_spec_div": 6.82,
+        "rms_db_pair": [
+          -26.47,
+          -29.77
+        ]
+      }
+    }
+  },
+  "part_b_ood12": {
+    "ltx25_base_8s": {
+      "sec_per_clip": 2.99,
+      "clip_score": 29.39,
+      "clip_score_ci95": 0.93,
+      "dino_div": 24.37,
+      "dino_div_ci95": 5.81,
+      "patch_div": 59.68,
+      "lum_div": 60.3,
+      "lap_rms": 11.78,
+      "motion_L1": 5.51,
+      "tCos": 0.9191,
+      "audio_spec_div": 11.65
+    },
+    "ltx25_early_spatial": {
+      "sec_per_clip": 3.08,
+      "clip_score": 29.34,
+      "clip_score_ci95": 0.94,
+      "dino_div": 26.06,
+      "dino_div_ci95": 5.79,
+      "patch_div": 59.81,
+      "lum_div": 60.53,
+      "lap_rms": 11.82,
+      "motion_L1": 5.44,
+      "tCos": 0.9225,
+      "audio_spec_div": 11.63
+    },
+    "ltx25_2d_depth": {
+      "sec_per_clip": 3.11,
+      "clip_score": 29.51,
+      "clip_score_ci95": 0.91,
+      "dino_div": 25.18,
+      "dino_div_ci95": 4.87,
+      "patch_div": 59.56,
+      "lum_div": 60.35,
+      "lap_rms": 11.9,
+      "motion_L1": 5.4,
+      "tCos": 0.925,
+      "audio_spec_div": 11.8
+    },
+    "ltx25_2d_av_joint": {
+      "sec_per_clip": 3.18,
+      "clip_score": 29.35,
+      "clip_score_ci95": 1.11,
+      "dino_div": 24.97,
+      "dino_div_ci95": 5.89,
+      "patch_div": 59.63,
+      "lum_div": 60.27,
+      "lap_rms": 11.96,
+      "motion_L1": 5.4,
+      "tCos": 0.9208,
+      "audio_spec_div": 11.85
+    }
+  }
+}

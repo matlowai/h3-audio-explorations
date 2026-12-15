@@ -1,0 +1,120 @@
+Dec 03 00:43:04 blackforge python[781594]: [INFO] Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}
+Dec 03 00:43:04 blackforge python[781594]: [INFO] Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'convrot_w4a4_linear', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_embedding', 'dequantize_int8_simple', 'dequantize_int8_simple_dtype', 'dequantize_mxfp8', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'group_norm_stats3d', 'int8_linear', 'int8_linear_modulated', 'int8_linear_rms_modulated', 'na3d', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_gated_residual', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_mxfp8', 'scaled_mm_nvfp4', 'scaled_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'w4a8_int8_linear', 'w4a8_packed_linear', 'window_attention']}
+Dec 03 00:43:04 blackforge python[781594]: [INFO] Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'int8_linear', 'na3d', 'quantize_and_rotate_rowwise', 'quantize_int8_rowwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'w4a8_int8_linear']}
+Dec 03 00:43:04 blackforge python[781594]: [INFO] Checkpoint files will always be loaded safely.
+Dec 03 00:43:05 blackforge python[781594]: [INFO] Total VRAM 97288 MB, total RAM 18432 MB
+Dec 03 00:43:05 blackforge python[781594]: [INFO] RAM limited by cgroup to 18432 MB (host has 93906 MB)
+Dec 03 00:43:05 blackforge python[781594]: [INFO] pytorch version: 2.14.0.dev20260801+cu132
+Dec 03 00:43:05 blackforge python[781594]: [INFO] Set vram state to: HIGH_VRAM
+Dec 03 00:43:05 blackforge python[781594]: [INFO] Device: cuda:0 NVIDIA RTX PRO 6000 Blackwell Workstation Edition : cudaMallocAsync
+Dec 03 00:43:05 blackforge python[781594]: [INFO] Using async weight offloading with 2 streams
+Dec 03 00:43:05 blackforge python[781594]: [INFO] Enabled pinned memory 7372.0
+Dec 03 00:43:05 blackforge python[781594]: [INFO] Using pytorch attention
+Dec 03 00:43:07 blackforge python[781594]: [INFO] Python version: 3.12.13 (main, Jul 23 2026, 14:43:28) [Clang 22.1.3 ]
+Dec 03 00:43:07 blackforge python[781594]: [INFO] ComfyUI version: 0.45.0
+Dec 03 00:43:07 blackforge python[781594]: [INFO] comfy-aimdo version: 0.6.0
+Dec 03 00:43:07 blackforge python[781594]: [INFO] comfy-kitchen version: 0.2.41
+Dec 03 00:43:07 blackforge python[781594]: [INFO] Setting temp directory to: /mnt/weights/ai/datasets/h3_motion_clock_phase2/comfy_test/temp_gpu0_v2/temp
+Dec 03 00:43:07 blackforge python[781594]: [INFO] comfyui-frontend-package version: 1.59.1
+Dec 03 00:43:07 blackforge python[781594]: [INFO] comfyui-workflow-templates version: 0.11.107
+Dec 03 00:43:07 blackforge python[781594]: [INFO] comfyui-embedded-docs version: 0.5.16
+Dec 03 00:43:07 blackforge python[781594]: [INFO] comfy-aimdo version: 0.6.0
+Dec 03 00:43:07 blackforge python[781594]: [INFO] comfy-kitchen version: 0.2.41
+Dec 03 00:43:07 blackforge python[781594]: [INFO] [Prompt Server] web root: /mnt/work/ai/venvs/comfyui-cu132/lib/python3.12/site-packages/comfyui_frontend_package/static
+Dec 03 00:43:07 blackforge python[781594]: [INFO] Asset seeder disabled
+Dec 03 00:43:08 blackforge python[781594]: /mnt/work/ai/venvs/comfyui-cu132/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+Dec 03 00:43:08 blackforge python[781594]:   warnings.warn(
+Dec 03 00:43:08 blackforge python[781594]: [INFO] No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+Dec 03 00:43:09 blackforge python[781594]: [INFO]
+Dec 03 00:43:09 blackforge python[781594]: Import times for custom nodes:
+Dec 03 00:43:09 blackforge python[781594]: [INFO]    0.0 seconds: /mnt/weights/ai/datasets/h3_motion_clock_phase2/comfy_test/custom_nodes/sol_attn_minimax_v5.py
+Dec 03 00:43:09 blackforge python[781594]: [INFO]    0.0 seconds: /mnt/weights/ai/datasets/h3_motion_clock_phase2/comfy_test/custom_nodes/ComfyUI-H3-Probe
+Dec 03 00:43:09 blackforge python[781594]: [INFO]    0.0 seconds: /mnt/weights/ai/datasets/h3_motion_clock_phase2/comfy_test/custom_nodes/ComfyUI-SolAttn_triton
+Dec 03 00:43:09 blackforge python[781594]: [INFO]    0.0 seconds: /mnt/weights/ai/datasets/h3_motion_clock_phase2/comfy_test/custom_nodes/ComfyUI-Spark-H3
+Dec 03 00:43:09 blackforge python[781594]: [INFO]    0.0 seconds: /mnt/weights/ai/datasets/h3_motion_clock_phase2/comfy_test/custom_nodes/ComfyUI-SelfRefiningSamplerPlus
+Dec 03 00:43:09 blackforge python[781594]: [INFO]    0.0 seconds: /mnt/weights/ai/datasets/h3_motion_clock_phase2/comfy_test/custom_nodes/ComfyUI-piFlow
+Dec 03 00:43:09 blackforge python[781594]: [INFO]    0.3 seconds: /mnt/weights/ai/datasets/h3_motion_clock_phase2/comfy_test/custom_nodes/ComfyUI-MAINodes
+Dec 03 00:43:09 blackforge python[781594]: [INFO]
+Dec 03 00:43:09 blackforge python[781594]: [INFO] Using RAM pressure cache.
+Dec 03 00:43:09 blackforge python[781594]: [INFO] ComfyUI is developed by Comfy Org. We also offer commercial products to deploy ComfyUI as scalable cloud endpoints. Visit platform.comfy.org/ascii for more information.
+Dec 03 00:43:09 blackforge python[781594]: [INFO] Starting server
+Dec 03 00:43:09 blackforge python[781594]: [INFO] To see the GUI go to: http://127.0.0.1:8199
+Dec 03 00:43:09 blackforge python[781594]: [INFO] got prompt
+Dec 03 00:43:10 blackforge python[781594]: [INFO] Model storage policy: fast_disk=True paths=['/mnt/weights/ai/model-packages/minimax/minimax-h3/vae/minimax_h3_audio_vae_fp32.safetensors']
+Dec 03 00:43:10 blackforge python[781594]: [INFO] VAE load device: cuda:0, offload device: cpu, dtype: torch.float32
+Dec 03 00:43:10 blackforge python[781594]: [INFO] Model storage policy: fast_disk=True paths=['/mnt/weights/ai/model-packages/minimax/minimax-h3/vae/minimax_h3_video_vae_fp16.safetensors']
+Dec 03 00:43:14 blackforge python[781594]: [INFO] VAE load device: cuda:0, offload device: cpu, dtype: torch.float16
+Dec 03 00:43:16 blackforge python[781594]: [INFO] Found quantization metadata version 1
+Dec 03 00:43:16 blackforge python[781594]: [INFO] Using MixedPrecisionOps for text encoder
+Dec 03 00:43:16 blackforge python[781594]: [INFO] Model storage policy: fast_disk=True paths=['/mnt/weights/ai/model-packages/minimax/minimax-h3/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors']
+Dec 03 00:43:26 blackforge python[781594]: [INFO] Requested to load MiniMaxH3TEModel_
+Dec 03 00:43:27 blackforge python[781594]: [INFO] loaded completely;  14960.20 MB loaded, full load: True
+Dec 03 00:43:27 blackforge python[781594]: [INFO] CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cuda:0, dtype: torch.float16
+Dec 03 00:43:29 blackforge python[781594]: [INFO] Found quantization metadata version 1
+Dec 03 00:43:29 blackforge python[781594]: [INFO] Detected mixed precision quantization
+Dec 03 00:43:29 blackforge python[781594]: [INFO] Using mixed precision operations
+Dec 03 00:43:29 blackforge python[781594]: [INFO] Native ops: float8_e5m2, float8_e4m3fn, convrot_w4a4, int8_tensorwise, asym_w4a8_int8, w6a8_int8, mxfp8, nvfp4
+Dec 03 00:43:29 blackforge python[781594]: [INFO] model weight dtype torch.bfloat16, manual cast: torch.bfloat16
+Dec 03 00:43:29 blackforge python[781594]: [INFO] model_type FLOW_AV
+Dec 03 00:43:29 blackforge python[781594]: [INFO] Model storage policy: fast_disk=True paths=['/mnt/weights/ai/model-packages/minimax/minimax-h3/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors']
+Dec 03 00:43:30 blackforge python[781594]: [INFO] Requested to load MiniMaxH3
+Dec 03 00:43:48 blackforge python[781594]: [INFO] loaded completely;  19996.14 MB loaded, full load: True
+Dec 03 00:43:48 blackforge python[781594]: [MAINodes] timeline.nodes not loaded: ModuleNotFoundError: No module named 'clock_lab'
+Dec 03 00:49:15 blackforge python[781594]: [1.5K blob data]
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn] block sensitivity to sparsification (worst first); put the top entries in dense_blocks:
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  42  rel err 0.3246  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  41  rel err 0.3047  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  40  rel err 0.3015  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  39  rel err 0.2991  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  34  rel err 0.2389  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  35  rel err 0.2321  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  38  rel err 0.2300  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  32  rel err 0.2252  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  43  rel err 0.2228  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  33  rel err 0.2145  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  31  rel err 0.2140  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  24  rel err 0.2050  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  37  rel err 0.1982  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  36  rel err 0.1966  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  30  rel err 0.1926  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  22  rel err 0.1922  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  23  rel err 0.1875  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block   4  rel err 0.1863  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  25  rel err 0.1848  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  20  rel err 0.1748  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  26  rel err 0.1664  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  27  rel err 0.1645  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  44  rel err 0.1642  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  15  rel err 0.1623  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  28  rel err 0.1614  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  18  rel err 0.1613  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  29  rel err 0.1612  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  17  rel err 0.1612  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  49  rel err 0.1599  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  14  rel err 0.1590  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  21  rel err 0.1582  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  13  rel err 0.1574  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  16  rel err 0.1563  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  19  rel err 0.1535  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block   9  rel err 0.1504  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  10  rel err 0.1450  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  45  rel err 0.1449  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  11  rel err 0.1419  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block   8  rel err 0.1411  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block   6  rel err 0.1397  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block   0  rel err 0.1364  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block   5  rel err 0.1275  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  12  rel err 0.1253  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block   7  rel err 0.1247  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block   2  rel err 0.1202  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  46  rel err 0.1120  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  48  rel err 0.1075  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block  47  rel err 0.1068  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block   3  rel err 0.0936  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] [sol_attn]   block   1  rel err 0.0849  (25 calls)
+Dec 03 00:49:15 blackforge python[781594]: [INFO] Requested to load MiniMaxH3AudioVAE
+Dec 03 00:49:15 blackforge python[781594]: [INFO] loaded completely;  577.08 MB loaded, full load: True
+Dec 03 00:49:16 blackforge python[781594]: [INFO] Requested to load MiniMaxH3VideoVAE
+Dec 03 00:49:16 blackforge python[781594]: [INFO] loaded completely;  4966.19 MB loaded, full load: True
+Dec 03 00:49:30 blackforge python[781594]: [INFO] Prompt executed in 380.85 seconds
+Dec 03 00:49:30 blackforge python[781594]: [INFO] ComfyUI is developed by Comfy Org. We also offer commercial products to deploy ComfyUI as scalable cloud endpoints. Visit platform.comfy.org/ascii-job for more information.

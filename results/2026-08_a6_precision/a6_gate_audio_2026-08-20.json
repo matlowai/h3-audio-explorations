@@ -1,0 +1,29 @@
+[
+ {
+  "ref": "/mnt/work/ai/apps/ComfyUI/output/video/a6_sweep/ledgertest_smoke_00001_.mp4",
+  "arm": "/mnt/work/ai/apps/ComfyUI/output/video/a6_gate/kvfp4s_nvfp4_spider_00001_.mp4",
+  "ref_rms": 0.01285475678741932,
+  "arm_rms": 0.022943152114748955,
+  "rms_ratio": 1.7847984764989455,
+  "audio_corr": 0.5655257701873779,
+  "mel_rel": 0.3419967423956875
+ },
+ {
+  "ref": "/mnt/work/ai/apps/ComfyUI/output/video/a6_sweep/ledgertest_smoke_00001_.mp4",
+  "arm": "/mnt/work/ai/apps/ComfyUI/output/video/a6_gate/easycache_t020_spider_00001_.mp4",
+  "ref_rms": 0.01285475678741932,
+  "arm_rms": 0.013737794011831284,
+  "rms_ratio": 1.0686933382188013,
+  "audio_corr": 0.8578500151634216,
+  "mel_rel": 0.13118757007227572
+ },
+ {
+  "ref": "/mnt/work/ai/apps/ComfyUI/output/video/a6_sweep/ledgertest_smoke_00001_.mp4",
+  "arm": "/mnt/work/ai/apps/ComfyUI/output/video/a6_gate/easycache_t010_spider_00001_.mp4",
+  "ref_rms": 0.01285475678741932,
+  "arm_rms": 0.012238902971148491,
+  "rms_ratio": 0.952091293631876,
+  "audio_corr": 0.9049554467201233,
+  "mel_rel": 0.10114378340698231
+ }
+]
