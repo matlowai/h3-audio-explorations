@@ -1,34 +1,37 @@
 # External Repositories Integration Ledger
 
-Staging tracker for external audio, codec, source-separation, evaluation, and diffusion repositories to be folded into `matlowai/h3-audio-explorations`.
+Master tracking table for external papers and community repositories folded into `matlowai/h3-audio-explorations`. Full bibliographic links, paper claims, and transfer hypotheses live in [`../research/SOURCE_INDEX.md`](../research/SOURCE_INDEX.md).
 
 ---
 
-## Already Surveyed Local / Referenced External Repos
+## Tier-1 Priority Integrations (Immediate Mining & Local Benchmarking)
 
-| Repository | Local Path / URL | Capability Relevant to H3 Audio | Status |
-| :--- | :--- | :--- | :--- |
-| **`Adudeguyman/ComfyUI-H3-AudioRefine`** | `/mnt/work/ai/apps/ComfyUI/custom_nodes/ComfyUI-H3-AudioRefine` | Per-block `H3FrozenVideoCache` (`hidden`/`kv`, `int4`/`fp8`/`bf16`, `refresh_interval`) accelerating audio-only refinement `~5.7×`/step. | **Audited (`2026-12-14`)** — target base for interleaved cached-video multi-rate prototype (`H1.2`). |
-| **`samynhn/LiteCa`** | [arXiv:2612.06318](https://arxiv.org/abs/2612.06318) | Low-rank AdaLN feature caching + `TTC` (`10–19.6 GiB → 0.84 GiB`). | **Benchmarked in Part 2 (`2026-12-14`)** — motivates Modality-Split LiteCa (`H1.2`). |
-| **`alisson-anjos/TARA-H3` & `LatentFlow`** | GitHub (`alisson-anjos`) | Shared temporal RoPE alignment, fused attention kernels, multi-GPU `pytorch_block_parallel` H3/LTX-2.5 training. | **Referenced** — candidate training harness for `H4.1` audio-only fine-tuning. |
+| Repository / Paper | Author / License | Canonical Link | Exact Mechanism to Integrate | Target Track / Deliverable | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`Soundwich` (`minimax-h3`)** | CodyNing · Apache 2.0 | [GitHub](https://github.com/CodyNing/Soundwich/tree/main/minimax-h3) · [arXiv:2610.00691](https://arxiv.org/abs/2610.00691) | Training-free multi-stem H3 batch expansion (1 video + `N` source rows), sound/quiet activation carriers, SAM 3 entity routing. | `H11`, `H37`, `H39` — combine with `AVCache`/cache & `Dials`/`DeTangle` carriers. | **Cataloged (`2026-12-14`)** — next to clone/inspect. |
+| **`ComfyUI-Multi-Take-Audio`** | `Alex240z` · MIT | [GitHub](https://github.com/Alex240z/ComfyUI-Multi-Take-Audio) · [patch](https://github.com/Alex240z/ComfyUI-Multi-Take-Audio/blob/main/multi_take_audio_patch.py#L394-L552) | **Exact LSE split-attention merge**, `take_0_coupled` / `all_unidirectional` / `reroll_audio_only`, scheduled take-0 correlation. | `H26`, `H37`, `H38`, `H39` & **8-Arm Bakeoff (`G`/`H`)**. | **Cataloged (`2026-12-14`)** — core base for `H37`. |
+| **`ComfyUI-H3-AudioRefine`** | `Adudeguyman` · MIT | [GitHub](https://github.com/Adudeguyman/ComfyUI-H3-AudioRefine) · [TECHNICAL.md](https://github.com/Adudeguyman/ComfyUI-H3-AudioRefine/blob/main/TECHNICAL.md) | `H3FrozenVideoCache` (`hidden`/`kv`, `int4`/`fp8`/`bf16`, `refresh_interval`) via `blocks_replace["dit"]`. | `H1.2`, `H26`, `H30` & **8-Arm Bakeoff (`C`/`D`/`H`)**. | **Installed locally & audited (`2026-12-14`)**. |
+| **`ComfyUI-h3-explorations`** | `fblissjr` (Fred Bliss) | [GitHub](https://github.com/fblissjr/ComfyUI-h3-explorations) · [lse_surgery.py](https://github.com/fblissjr/ComfyUI-h3-explorations/blob/main/steering/lse_surgery.py) · [audio_ref_router.py](https://github.com/fblissjr/ComfyUI-h3-explorations/blob/main/audio_ref_router.py) · [sound_cues.py](https://github.com/fblissjr/ComfyUI-h3-explorations/blob/main/sound_cues.py) | Independent causal AV head atlas (**`4/6` forward & `2/5` reverse overlap + shared `B23.H50` hub!**), `ClauseVolume` LSE gain, `AudioRefRouter` depth-split + dynamic release, `SoundCues` 40 Hz motion clock. | `H25`, `H31`, `H32`, `H33`, `H37`, `SYNC_HEAD_CROSS_VALIDATION.md`. | **Cataloged & cross-referenced (`2026-12-14`)**. |
+| **`AVCache`** | Westlake AGI Lab | [arXiv:2612.11383](https://arxiv.org/abs/2612.11383) | Modality-split caching (recompute audio, cache video + `V→A` attention residuals + Kalman drift). | `H1.2`, `H11`, `H30`, `H37`. | **Cataloged (`2026-12-14`)** — prototype via LSE engine. |
+| **`UniAVC`** | HKUST / Huawei | [GitHub](https://github.com/HKUST-LongGroup/UniAVC) · [arXiv:2610.24791](https://arxiv.org/abs/2610.24791) | Independent 2D `(σ_v, σ_a)` trajectories & clean-modality boundary training. | `H12` (2D `(σ_v, σ_a)` `H3MiniAudioGuide`). | **Cataloged (`2026-12-14`)**. |
+| **`MiniMax-H3-Swift`** | `loading-awesome` | [GitHub](https://github.com/loading-awesome/MiniMax-H3-Swift) · [PERFORMANCE_GUIDE.md](https://github.com/loading-awesome/MiniMax-H3-Swift/blob/main/docs/PERFORMANCE_GUIDE.md) | Separate audio cache veto (`lip-sync 0.664 → 0.783` reported); 2-block-only refresh failure (`5→0` keywords). | `H30` (corroborates our `LiteCa` audio degradation). | **Cataloged (`2026-12-14`)**. |
+| **`xyzDist` `re-gen_audio.json`** | `xyzDist` + `rockerBOO` + `pepikir` | [re-gen_audio.json](https://github.com/xyzDist/ComfyUI_Share_Files/blob/main/re-gen_audio.json) · [h3-latent-upscaler](https://github.com/rockerBOO/h3-latent-upscaler) · [minimax-h3-speedup](https://github.com/pepikir/minimax-h3-speedup) | Downscales video latent (`0.5×`) as fast audio-regen context. | `H27` (plus pixel-downscale & ROI controls) & **8-Arm Bakeoff (`E`/`F`)**. | **Cataloged (`2026-12-14`)**. |
 
 ---
 
-## Planned Intake Slots (Ready for Incoming Repos)
+## Tier-2 Specialized Research & Tooling Lanes
 
-When Dylan points us at each new external repository, we log it under one of these integration lanes and apply the **4-step intake rubric** below:
-
-1. **Lane A — Evaluation, Distortion & Perceptual Meters:** (e.g., neural MOS `UTMOS`/`NISQA`/`DNSMOS`/`ViSQOL`, `PEAQ`, psychoacoustic Zwicker roughness/sharpness, Klippel/IEC IMD & THD analyzers, `ComfyUI-AudioCPP`).
-2. **Lane B — Source Separation & Attribute Decomposition:** (e.g., stem/dialogue/BGM/SFX/noise/reverb separators, room-impulse / dereverberation models, speaker/timbre encoders `ECAPA`/`WavLM`/prosody extractors) — used both as **ground-truth evaluators** and as **data/target builders** for H3 attribute separation & timbre disentanglement (`hypotheses/03_attribute_separation_and_ref_timbre.md`).
-3. **Lane C — Audio Generation, Voice/Timbre Transfer & Conditioning Techniques:** (e.g., zero-shot timbre adapters, flow-matching audio models, reference-audio control papers, audio LoRA / ControlNet / IP-Adapter equivalents).
-4. **Lane D — Acceleration, Caching & Fine-Tuning Frameworks:** (e.g., cached-video solvers, distillation / consistency / secant-velocity trainers, audio-VAE fine-tuners or vocoder upgrades).
+- **Lane A — Evaluation & Benchmarks:** [PRISM-Bench](https://arxiv.org/abs/2609.04867), [Fraunhofer-IIS/ODAQ](https://github.com/Fraunhofer-IIS/ODAQ), [Ensemble Perceptual Audio QA](https://arxiv.org/abs/2610.06569), [ArtifactNet](https://arxiv.org/abs/2604.16254), [Nature Tonal Codec Weaknesses](https://www.nature.com/articles/s41598-026-66022-1), [fblissjr/sepaudio](https://github.com/fblissjr/sepaudio), [fblissjr/audio-loop-lab](https://github.com/fblissjr/audio-loop-lab).
+- **Lane B — Source Separation, Factorization & Timbre Control:** [Where Does Timbre Hide?](https://arxiv.org/abs/2610.29150), [SepGen](https://github.com/AviadDahan/SepGen), [ControlFoley](https://github.com/xiaomi-research/controlfoley), [NAVA](https://arxiv.org/abs/2605.30073), [Tencent-Hunyuan/AuK](https://github.com/Tencent-Hunyuan/AuK), [AVControl](https://github.com/matanby/AVControl), [Deveraux-Parker/minimax-h3-voice-api](https://github.com/Deveraux-Parker/minimax-h3-voice-api), [rauldlnx10/comfyui-MinimaxH3-FLVA-AudioRef](https://github.com/rauldlnx10/comfyui-MinimaxH3-FLVA-AudioRef).
+- **Lane C — Samplers, Editing, Scheduling & Training:** [Distill Locally, Schedule Globally](https://arxiv.org/abs/2609.36324), [MosaicAudio](https://aclanthology.org/2026.emnlp-main.1013/), [Pitch-Class Latent Probes](https://arxiv.org/abs/2609.04516), [AV-FlowEdit](https://arxiv.org/abs/2610.13072), [AudEdit/EchoEdit](https://arxiv.org/abs/2606.15149), [Alex240z/ComfyUI-SpectralHybridSampler](https://github.com/Alex240z/ComfyUI-SpectralHybridSampler), [Alex240z/H3-ImageSigmaFix](https://github.com/Alex240z/H3-ImageSigmaFix), [Alex240z/ComfyUI-DualScheduledLoRA](https://github.com/Alex240z/ComfyUI-DualScheduledLoRA), [fblissjr LTX Audio IC-LoRA](https://huggingface.co/fbjr/LTX-2.3-22b-IC-LoRA-Audio-Only-Context), [alisson-anjos/LatentFlow](https://github.com/alisson-anjos/LatentFlow).
+- **Lane D — Retake Studio UX & Diagnostics (for H3 Acoustic Director / SNAP):** [Nebuluss/H3-AudioRetake-studio](https://github.com/Nebuluss/H3-AudioRetake-studio), [NexusFred/ComfyUI-NexusTools](https://github.com/NexusFred/ComfyUI-NexusTools), [badgids/ComfyUI-H3-ExactAudioLock](https://github.com/badgids/ComfyUI-H3-ExactAudioLock), [Brioch/ComfyUI-MiniMaxH3-Preview](https://github.com/Brioch/ComfyUI-MiniMaxH3-Preview), [media-apps-org/ComfyUI-MiniMaxH3-Context-Loop-Enhanced](https://github.com/media-apps-org/ComfyUI-MiniMaxH3-Context-Loop-Enhanced), [panghea/ComfyUI-MiniMax-H3-Inpaint-Tools](https://github.com/panghea/ComfyUI-MiniMax-H3-Inpaint-Tools), [ethanfel/ComfyUI-MiniMax-H3-Guide](https://github.com/ethanfel/ComfyUI-MiniMax-H3-Guide), [T8mars/comfyui-minimax-h3-audio-T8](https://github.com/T8mars/comfyui-minimax-h3-audio-T8).
 
 ---
 
 ## 4-Step External Repo Intake Rubric
 
-For every external repo added here:
-1. **License & Attribution:** Verify license and log credit in `THANKS.md` (never vendor third-party code without clear provenance/license compliance).
-2. **Mechanism Mapping:** Map exact tensor shapes, sample rates (`32 kHz` native vs `16/24/44.1/48 kHz` resampling!), latent rates (`40 Hz` vs codec rate), and hook points to MiniMax-H3 (`docs/ARCHITECTURE_AND_MECHANISMS.md`).
-3. **Zero-Cost Falsifier First:** Identify the cheapest `≤30 min` GPU or CPU-DSP probe that tests whether the method actually helps H3 audio without breaking our 4-stratum gate (Dialogue, Singing, Music, Broadband SFX) or drifting video.
-4. **Promote or Park:** Either promote into `code/` + `benchmarks/` / `hypotheses/` with exact numbers, or record an honest negative in `docs/KNOWN_TRAPS_AND_AUDITS.md`.
+For every external repo promoted into active experiments:
+1. **License & Attribution:** Verify license and credit cleanly in `THANKS.md` + `research/SOURCE_INDEX.md` (never vendor third-party code without clear provenance/license compliance).
+2. **Mechanism Mapping:** Map exact tensor shapes, sample rates (`32 kHz` native vs `16/24/44.1/48 kHz`), latent rates (`40 Hz`), and hook points to MiniMax-H3 (`docs/ARCHITECTURE_AND_MECHANISMS.md`).
+3. **Zero-Cost Falsifier First:** Run the cheapest `≤30 min` GPU or CPU-DSP probe checking the PRISM 4-stratum gate (Dialogue, Singing, Music, Broadband SFX) and video preservation.
+4. **Promote or Park:** Either log verified metrics in `results/` + `code/`, or record an honest negative in `docs/KNOWN_TRAPS_AND_AUDITS.md`.

@@ -1,25 +1,26 @@
 # `h3-audio-explorations`
 
-**Canonical research repository for MiniMax-H3 audio quality, low-step turbo audio recovery, steering controls, audio attribute separation, reference-audio timbre vs. exact-match control, fine-tuning, and electroacoustic distortion benchmarking.**
+**Canonical research repository exploring MiniMax-H3 as an internally controllable audio production engine ("H3 Acoustic Director") — spanning low-step turbo audio recovery, exact-LSE attention partitioning, multi-stem generation, direct steering controls, DSP acoustic factorization, reference-audio exact-match vs. timbre-only control, fine-tuning, and electroacoustic distortion benchmarking.**
 
-> **Storage policy:** This repository holds **code, lab notes, forward hypotheses, benchmark specifications, and compact JSON/CSV telemetry only** (`<4 MiB`). All heavy `.wav`, `.flac`, `.mp4`, `.safetensors`, and model checkpoints live on `/mnt/weights` (indexed in [`results/HEAVY_MEDIA_MANIFEST.json`](results/HEAVY_MEDIA_MANIFEST.json)).
+> **Storage policy:** This repository holds **code, lab notes, literature synthesis, forward hypotheses, benchmark specifications, and compact JSON/CSV telemetry only** (`<4 MiB`). All heavy `.wav`, `.flac`, `.mp4`, `.safetensors`, and model checkpoints live on `/mnt/weights` (indexed in [`results/HEAVY_MEDIA_MANIFEST.json`](results/HEAVY_MEDIA_MANIFEST.json)).
 
 ---
 
 ## Research Pillars
 
-1. **Low-Step Turbo Audio Quality (`hypotheses/01_turbo_audio_quality.md`)**
+1. **Low-Step Turbo Audio Quality & Cached Multi-Rate (`hypotheses/01_turbo_audio_quality.md`, `05`, `06`)**
    - Closing the gap between 2–6 step turbo audio (`pi-H3 1.5`, `AnyFlow 2.0`, `Pika Flex`, `LightX2V`) and 25-step Base H3 without paying `+40–90 s` full-sequence overhead or harming broadband SFX.
-   - Priority leads: `H3MiniAudioGuide` (`~2–4 MiB`, `+0.05 s`), Modality-Split LiteCa / `H3FrozenVideoCache` interleaved multi-rate sub-steps, Audio `Dual-Shift Tail` + `M_audio` unclamp, `<500 KB` zero-hook `DeTangle` audio redirector, and binary `0/1` reverse-time surgical audio infill.
-2. **Direct Audio Steering & Sync Controls (`hypotheses/02_audio_steering_and_control.md`)**
-   - Porting `Exp 43/44` LTX-2.5 2D-depth audio basin steering (`3.52 dB` locked-seed acoustic dial) to MiniMax-H3's 50-block audio residual stream (`<500 KB` zero-hook Kohya dials), Universal Sync-Head (`A←V`/`V←A`) coupling sliders + Audio-RoPE micro-offsets, audio-stream `cProjCos` counterfactual reranking, and hidden upstream acoustic prefix conditioning.
-3. **Audio Attribute Separation & Reference-Audio Timbre Control (`hypotheses/03_attribute_separation_and_ref_timbre.md`)**
-   - Separating **background noise, room reverb, non-diegetic BGM, foley/SFX, and dialogue** directly inside H3's latent/hidden subspaces — not solely via prompt wording.
-   - Decoupling **reference-audio exact acoustic clone** vs. **voice timbre influence only** (without bleeding reference cadence, room tone, or background noise) via block/head routing, voiced-frame pooling/shuffling, `32`-ch VAE / `B30` subspace projection, and Jacobian emotion-vs-identity probing.
+   - Priority leads: 2D `(σ_v, σ_a)` Specialist `H3MiniAudioGuide`s (`UniAVC` + `MosaicAudio`), `AVCache` / `H3FrozenVideoCache` / `MiniMax-H3-Swift` audio-veto caching, `Alex240z` Multi-Take + Frozen Cache (`8-Arm Repair Bakeoff`), shortest-path teacher-error audio schedules (`Distill Locally`), `<500 KB` `DeTangle` redirector, and `AV-FlowEdit` / binary `0/1` surgical audio edits.
+2. **Unified Exact-LSE Attention Partition Engine & Direct Steering (`research/synthesis/UNIFIED_ATTENTION_AND_DAW_ARCHITECTURE.md`, `hypotheses/02`, `05`, `06`)**
+   - Unifying `Alex240z` exact LSE split-attention merging + `fblissjr` `ClauseVolume` / `AudioRefRouter` / `SoundCues` + `Soundwich` native H3 multi-stem carriers + our cross-validated Universal Sync Heads (**`4/6` forward `A←V` & `2/5` reverse `V←A` independent overlap with Fred Bliss, including shared bidirectional hub `B23.H50`** — see [`research/synthesis/SYNC_HEAD_CROSS_VALIDATION.md`](research/synthesis/SYNC_HEAD_CROSS_VALIDATION.md)).
+   - Porting `Exp 43/44` 2D-depth audio basins + **Closed-Loop Latent-Probe Acoustic Dials** (`H14`/`H24`), Audio `cProjCos` counterfactual reranking, and Best-of-`N` shared-video auto-judging (`H38`).
+3. **DSP Acoustic Factorization, Separation & Reference-Audio Timbre Control (`research/synthesis/ACOUSTIC_FACTORIZATION_LAB.md`, `hypotheses/03`)**
+   - Separating **background noise, room reverb, non-diegetic BGM, foley/SFX, and dialogue** via 10 controlled single-factor DSP pairs (`Where Does Timbre Hide?` blueprint) compiled into orthogonal `<500 KB` `DeTangle` zero-hook dials — plus `Soundwich` / `SepGen` native multi-stem generation.
+   - Decoupling **reference-audio exact match** (using exact-waveform bypass when verbatim audio preservation is requested!) vs. **voice timbre influence only** (without bleeding noise, room, or cadence) via `AudioRefRouter` depth-split + dynamic release, voiced-only/shuffled `ref_audio` latents, `NAVA` per-character binding, `ControlFoley` timbre-without-timing, `voice-api` rolling latent voice memory, and `H3.5` Jacobian emotion probing.
 4. **Audio Fine-Tuning & Cross-Model Grafting (`hypotheses/04_finetuning_and_cross_model.md`)**
-   - Audio-only LoRA / post-hoc `DeTangle` video-null-space excision (`Xc = video`, `Xt = audio`), ATOS-style test-time-repair distillation, and minimal-block (`B00–04 + B25–34`) `V→A` cross-model foley/ADR grafting.
-5. **Electroacoustic & Production Benchmark Trajectories (`benchmarks/`)**
-   - Expanding beyond `audio_meter_v2.py` (`audiobox_aesthetics`, Praat HNR/F0, comb, stereo, clicks) into formal **loudspeaker & production audio engineering benches**: **IMD** (SMPTE 60 Hz + 7 kHz, 32 kHz-adapted CCIF 11 + 12 kHz, IEC 60268-5 / Klippel 32-tone Multitone), **THD / THD+N / high-order Rub & Buzz / GedLee $G_m$**, **Farina Exponential Sine Sweep (ESS)** & **CSD waterfall**, **40 Hz DAC/BigVGAN stride aliasing sidebands ($f_0 \pm 40n\text{ Hz}$)**, **ITU-R BS.1770-4 / EBU R128** LUFS & True Peak / ISP, **Zwicker Roughness & Sharpness**, **PEAQ (ITU-R BS.1387)**, **UTMOS/NISQA/DNSMOS/ViSQOL/FAD/CLAP**, and **stem-bleed / speaker-timbre disentanglement**.
+   - Audio-only LoRA + post-hoc `DeTangle` video-null-space excision (benchmarked against Fred's LTX audio-only IC-LoRA paradigm), ATOS repair-to-distill, and minimal-block (`B00–04 + B25–34`) `V→A` cross-model foley/ADR grafting.
+5. **Electroacoustic, Loudspeaker & PRISM-Stratified Benchmarks (`benchmarks/`)**
+   - Expanding `audio_meter_v2.py` with **PRISM-Bench** stratification, **Fraunhofer ODAQ**, **SMPTE / 32k-CCIF / IEC 60268-5 32-tone Multitone IMD**, **THD / Rub & Buzz / GedLee $G_m$**, **Farina ESS + CSD + Group Delay + MTF/STI**, **40 Hz stride sidebands**, **ITU-R BS.1770-4 / EBU R128 `LUFS`/`4× dBTP`/`PSR`**, **Zwicker Roughness/Sharpness + PEAQ**, **UTMOS/NISQA/DNSMOS/ViSQOL/SI-SDR/MR-STFT/Demucs**, and a **Zero-DiT H3 Audio-VAE Ceiling Bench** (`H17`).
 
 ---
 
@@ -29,31 +30,34 @@
 h3-audio-explorations/
 ├── README.md                                  # This overview
 ├── AGENTS.md                                  # Research & measurement invariants (pre-AAC FLAC, -23 LUFS, SFX gate, /mnt/weights hygiene)
-├── THANKS.md                                  # Attributions, open-source prior art & IEC/AES/ITU/Klippel standards
+├── THANKS.md                                  # Full external attributions, community repos & IEC/AES/ITU/Klippel standards
+├── research/
+│   ├── SOURCE_INDEX.md                        # Master index of 21 papers & 29 community repos (canonical URLs + epistemic provenance)
+│   └── synthesis/
+│       ├── UNIFIED_ATTENTION_AND_DAW_ARCHITECTURE.md  # Exact-LSE Partition Engine (H37) + H3 Acoustic Director blueprint
+│       ├── SYNC_HEAD_CROSS_VALIDATION.md      # MatlowAI <-> Fred Bliss (fblissjr) 50x56 sync-head overlap & 5-arm protocol
+│       └── ACOUSTIC_FACTORIZATION_LAB.md      # 10-factor DSP contrastive lab (WORLD/RIR/M-S/HRTF/Noise) for clean DeTangle dials
 ├── docs/
-│   ├── EXPERIMENT_CATALOG.md                  # Chronological catalog of all 7 eras (2026-08-06 -> 2026-12-14) with verified tables
+│   ├── EXPERIMENT_CATALOG.md                  # Chronological catalog of all 7 local eras (2026-08-06 -> 2026-12-14)
 │   ├── ARCHITECTURE_AND_MECHANISMS.md         # MiniMax-H3 audio VAE (32kHz DAC+BigVGAN, 40Hz) & 50-block DiT internal map
 │   ├── KNOWN_TRAPS_AND_AUDITS.md              # 17 hard-won traps & falsified dead ends (read before launching runs!)
-│   └── EXTERNAL_REPOS_INTEGRATION.md          # Intake ledger & rubric for folding in external audio repos
+│   └── EXTERNAL_REPOS_INTEGRATION.md          # Tiered integration ledger & 4-step intake rubric
 ├── hypotheses/
-│   ├── README.md                              # Ranked priority scorecard & falsification protocol
-│   ├── 01_turbo_audio_quality.md              # Low-step turbo quality recovery hypotheses (H1.1–H1.5)
-│   ├── 02_audio_steering_and_control.md       # Basin dials, sync-head gain, cProjCos & hidden prefix (H2.1–H2.4)
-│   ├── 03_attribute_separation_and_ref_timbre.md  # Noise/room/BGM separation & exact-match vs timbre-only ref audio (H3.1–H3.5)
-│   └── 04_finetuning_and_cross_model.md       # Audio-only fine-tuning, DeTangle excision & B00–04/B25–34 V->A engine (H4.1–H4.3)
+│   ├── README.md                              # Unified index & recommended 6-stage execution order (H1.1–H4.3 + H11–H40)
+│   ├── 01_turbo_audio_quality.md              # H1.1–H1.5: Low-step turbo quality & cached multi-rate
+│   ├── 02_audio_steering_and_control.md       # H2.1–H2.4: Basin dials, sync-head gain, cProjCos & hidden prefix
+│   ├── 03_attribute_separation_and_ref_timbre.md  # H3.1–H3.5: Noise/room/BGM separation & exact-match vs timbre-only ref audio
+│   ├── 04_finetuning_and_cross_model.md       # H4.1–H4.3: Audio-only fine-tuning, DeTangle excision & B00–04/B25–34 V->A engine
+│   ├── 05_multistem_editing_and_closed_loop.md    # H11–H24: Soundwich+AVCache, UniAVC 2D, MosaicAudio, Closed-Loop Probes, FlowEdit
+│   └── 06_attention_partition_and_community_synergies.md  # H25–H40: Unified LSE Engine, Multi-Take+Cache, ClauseVolume, SoundCues, Swift Veto
 ├── benchmarks/
 │   ├── README.md                              # Gate 1 (synthetic) -> Gate 2 (real paired + ears) governance
-│   ├── AUDIO_ENGINEERING_METRICS_ROADMAP.md   # Loudspeaker, broadcast, psychoacoustic & neural MOS metric specifications
-│   ├── SYNTHETIC_VAE_AND_DIT_TEST_BENCH.md    # Direct stimulus test bench (SMPTE/CCIF/Multitone/ESS/Impulse) through H3 Audio VAE & DiT
-│   └── BENCHMARK_TRAJECTORIES.md              # 6 structured benchmark tracks with strata, controls & pass/fail gates
-├── code/
-│   ├── README.md                              # Exact script/node guide & runtime environments
-│   ├── meters/                                # audio_meter_v2.py, h3_av_metrics.py, driftmeter/, foley_onset_baseline.py, legacy/
-│   ├── comfy_nodes/                           # h3_av_lab.py, h3_interleaved_sync.py, h3_mech_interventions.py
-│   ├── mech_interp/                           # Sync-head atlas, interventions, FP4 K/V probe, Wave 2/8B X-rays
-│   └── runners/                               # N=20 oracle, multi-rate, interleaved, v3 MFSR/clicks, spectral LoRAs
-├── notes/                                     # Archived primary lab reports & skills (2026-08 through 2026-12-14)
-└── results/                                   # Compact JSON/CSV telemetry (~2.8 MiB) + PROVENANCE_INDEX.json + HEAVY_MEDIA_MANIFEST.json
+│   ├── AUDIO_ENGINEERING_METRICS_ROADMAP.md   # Loudspeaker, broadcast, psychoacoustic, PRISM-Bench & neural MOS specs
+│   ├── SYNTHETIC_VAE_AND_DIT_TEST_BENCH.md    # Direct stimulus bench (S1–S10: SMPTE/CCIF/Multitone/ESS/Impulse) on Audio VAE & DiT
+│   └── BENCHMARK_TRAJECTORIES.md              # 6 benchmark tracks + First 8-Arm Audio Repair Baseline Bakeoff (Arms A–H)
+├── code/                                      # 25 consolidated Python scripts & ComfyUI nodes (meters, comfy_nodes, mech_interp, runners)
+├── notes/                                     # 16 archived primary lab reports & skills (2026-08 through 2026-12-14)
+└── results/                                   # 19 compact JSON/CSV telemetry files + PROVENANCE_INDEX.json + HEAVY_MEDIA_MANIFEST.json
 ```
 
 ---

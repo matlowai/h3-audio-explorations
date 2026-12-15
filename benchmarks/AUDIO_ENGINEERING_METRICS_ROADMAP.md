@@ -8,6 +8,8 @@ To catch the subtler nonlinear, dynamic, spatial, psychoacoustic, and separation
 
 ## Family 1 — Nonlinear Distortion: Harmonic, Intermodulation & Codec Aliasing *(Loudspeaker / Electroacoustic Bench)*
 
+> **Critical Measurement Caveat:** A generative audio model is not a conventional linear amplifier. Measuring THD or IMD against an imagined pure fundamental inside unconstrained generated music or speech is misleading (as proven in our Dec 2, 2026 v1 meter audit). Run Family 1 metrics strictly on **known reference stimuli and reference-conditioned reconstruction** (`SYNTHETIC_VAE_AND_DIT_TEST_BENCH.md`), and isolate distortion along the 5-stage chain: **Clean Reference WAV → Audio VAE Round-Trip (codec ceiling) → Base H3 → Turbo H3 → Turbo + Repair**. (See also [*Addressing tonal weaknesses in neural audio codecs*](https://www.nature.com/articles/s41598-026-66022-1), Nature Scientific Reports 2026.)
+
 Standard THD misses the worst-sounding neural-audio artifacts because low-order harmonics (`2f`, `3f`) are often masked and warm, whereas **non-harmonic intermodulation sidebands** and **high-order impulsive grit** sound immediately metallic, congested, or robotic.
 
 | Metric / Protocol | Reference Standard | Exact Formulation / H3 `32 kHz` Adaptation | What Failure It Catches in H3 |
@@ -72,10 +74,21 @@ Standard THD misses the worst-sounding neural-audio artifacts because low-order 
 | **NISQA (4-Axis Speech)** | `NISQA` (`MOS, Noisiness, Coloration, Discontinuity, Loudness`) | Separates **background noise** from **timbral coloration** from **glitches/dropouts**! | Tracks 1, 3, 4 |
 | **DNSMOS P.835 (`SIG / BAK / OVRL`)** | Microsoft `DNSMOS` | Separates **foreground speech quality (`SIG`)** from **background noise cleanliness (`BAK`)**! | **Track 3 (Separation & Clean Timbre Ref!)** |
 | **UTMOS** | `UTMOS` (VoiceMOS) | High-correlation synthetic speech naturalness MOS. | Tracks 1, 3, 4 |
-| **ECAPA-TDNN / WavLM Speaker Cosine + ASR WER** | `speechbrain` / `ComfyUI-AudioCPP` / `Qwen3-ASR` | Speaker timbre identity similarity + spoken word accuracy / babble detection. | **Track 3 (Exact Match vs Timbre Influence!)** |
-| **Stem-Separator Bleed (`Demucs` / `SepFormer`)** | Pretrained audio source separator | Decompose generated stereo output into `(vocals, music/drums/bass, residual/noise)` energy ratios (`dB`)! | **Track 3 (`H3.1` Noise/BGM/Dialogue Separation!)** |
+| **ECAPA-TDNN / WavLM Speaker Cosine + ASR WER/CER** | `speechbrain` / `ComfyUI-AudioCPP` / `Qwen3-ASR` | Speaker timbre identity similarity + spoken word/character accuracy & babble detection. | **Track 3 & 4 (Exact Match vs Timbre Influence!)** |
+| **F0 Jitter & Amplitude Shimmer** | Praat / Parselmouth (`audio_meter_v2` + shimmer add-on) | Cycle-to-cycle pitch instability (`f0_jit_cents`) AND amplitude instability (**shimmer**) on voiced speech/singing. | Tracks 1, 3, 4 |
+| **SI-SDR, MR-STFT & `RT60 / DRR`** | Paired waveform & room-acoustics DSP (`sepaudio` null tests) | Scale-invariant source reconstruction (`SI-SDR`), multi-resolution STFT distance (`MR-STFT`), and reverberation decay / Direct-to-Reverberant Ratio (`RT60 / DRR`). | **Tracks 2, 3, 4 (Separation, Room & FlowEdit!)** |
+| **Stem-Separator Bleed (`Demucs` / `SepFormer`)** | Pretrained audio source separator | Decompose generated stereo output into `(vocals, music/drums/bass, residual/noise)` energy ratios (`dB`). | **Track 3 (`H3.1`, `H11`, `H19`, `H39`)** |
 | **CLAP Score, FAD & Audio `cProjCos`** | LAION-CLAP, FAD, H3 DiT `out.audio` | Text-to-audio adherence, distributional realism, and 1-pass internal H3 prompt fidelity. | Tracks 2, 4 |
 | **`driftmeter.breath_events` (`>110 ms`)** | `code/meters/driftmeter/meter.py` | Unvoiced broadband sustained breath count & timing distribution (low-arousal emotion discriminator). | Track 3 (`H3.5` Jacobian emotion test) |
+
+---
+
+## External Benchmark Suites & Quality-Model References to Fold In
+
+* **[PRISM-Bench](https://arxiv.org/abs/2609.04867)** (*ACM MM 2026*, `2026-09-04`): **900 verified samples, 35 evaluation criteria, 4 perceptual dimensions** separating **speech, music, and sound** AND **visible, off-screen, and mixed sources** (author-reported `>70%` human rater agreement). Adopt its source-visibility stratification directly so dialogue HNR gains never mask off-screen or broadband SFX regressions.
+* **[Fraunhofer-IIS/ODAQ](https://github.com/Fraunhofer-IIS/ODAQ):** Open Dataset of Audio Quality — clean reference stems and perceptual anchors for validating `T2` codec/VAE round-trip tests.
+* **[Ensemble Perceptual Audio QA with Confidence Intervals](https://arxiv.org/abs/2610.06569)** (`2026-10`): Uncertainty-calibrated ensemble quality prediction reporting confidence bounds rather than noisy point scores.
+* **[ArtifactNet](https://arxiv.org/abs/2604.16254)** (`2026-04`): Neural codec artifact detector features useful for building `H22` latent artifact probes *(caveat: synthetic detection is not identical to perceptual quality)*.
 
 ---
 

@@ -4,11 +4,26 @@ Six repeatable benchmark tracks governing all future experiments in `matlowai/h3
 
 ---
 
-## Trajectory 1 — Low-Step Turbo Audio Recovery (`T1`)
+## Trajectory 1 — Low-Step Turbo Audio Recovery (`T1`) & First 8-Arm Repair Bakeoff
 * **Target:** `pi-H3 1.5 (2st/4st)`, `AnyFlow 2.0 (4st)`, `Pika Flex (6st)`, `LightX2V (4st/5st)`.
-* **Dataset:** Standard `N = 20` native 720p (`1280×704 × 124f`) 4-stratum suite (`5` seeds × `{dialog_cafe, broadway_vocal, guitar_studio, action_blade_rain}`), pre-AAC lossless `32 kHz` FLAC normalized to `-23 LUFS` — plus a fast `32×32` triage mirror (`~15 s` for 20 clips!).
+* **Dataset:** Standard `N = 20` native 720p (`1280×704 × 124f`) 4-stratum suite (`5` seeds × `{dialog_cafe, broadway_vocal, guitar_studio, action_blade_rain}`), pre-AAC lossless `32 kHz` FLAC normalized to `-23 LUFS` — expanded with **[PRISM-Bench](https://arxiv.org/abs/2609.04867) visibility stratification** (*visible on-screen vs. off-screen vs. mixed sources*), plus a fast `32×32` triage mirror (`~15 s` for 20 clips).
 * **Controls:** Raw Turbo baseline (floor), `Base 25st + Spark 20%` (Gold oracle), `PostVideoAudioPass d=0.65` (known `+40 s` ADR baseline).
-* **Primary Metrics:** `AB_PQ`, `PraatHNR`, `F0Jit_c`, `CombPk`, `StCorrM`, `BW95`, `Click`, **Zwicker Roughness/Sharpness**, **NISQA** (speech strata), **40 Hz click ratio**, `Sync0`, `Vid PSNR/Lap`, and wall time.
+
+### Immediate Priority — First 8-Arm Audio Repair Baseline Bakeoff *(Locked Video, Seed, Checkpoint & Initial Turbo Audio)*
+Before training new adapters, establish the exact speed-vs-quality Pareto across existing repair & caching mechanisms on identical locked inputs:
+
+| Arm | Method | External / Local Reference | Notes & Controls |
+| :--- | :--- | :--- | :--- |
+| **`A`** | Raw 4-Step Turbo | Local baseline (`AnyFlow2` / `pi-H3` / `LightX2V`) | Unrepaired floor |
+| **`B`** | `H3PostVideoAudioPass` (`Base 20st`, `d=0.65`) | `code/comfy_nodes/h3_av_lab.py` | Known `+40 s` ADR baseline |
+| **`C`** | `Adudeguyman/ComfyUI-H3-AudioRefine` (uncached) | [ComfyUI-H3-AudioRefine](https://github.com/Adudeguyman/ComfyUI-H3-AudioRefine) | Native mask exact reference |
+| **`D`** | `AudioRefine` + `H3FrozenVideoCache` (`hidden`/`int4`) | [frozen_cache.py](https://github.com/Adudeguyman/ComfyUI-H3-AudioRefine/blob/main/TECHNICAL.md) | Cached video context (`~5.7×`/step reported) |
+| **`E`** | `xyzDist` Half-Res Video Latent (`0.5×`, `75%` fewer video tokens) | [re-gen_audio.json](https://github.com/xyzDist/ComfyUI_Share_Files/blob/main/re-gen_audio.json) | *Add clean pixel-downscaled `VAE.encode` sub-control (`E2`) to test our `Exp 69` `bilinear(z)` off-manifold lesson!* |
+| **`F`** | Quarter-Res Video Latent (`0.25×`) + Selective Mouth/Hand ROI (`F2`) | `H27` | Tests uniform vs. causal-ROI visual context compression |
+| **`G`** | `Alex240z` 4-Take Audio Reroll (`reroll_audio_only`) | [ComfyUI-Multi-Take-Audio](https://github.com/Alex240z/ComfyUI-Multi-Take-Audio) | Exact LSE split-attention multi-take + auto-select (`H38`) |
+| **`H`** | **`Alex240z` Multi-Take + `AudioRefine` Frozen Cache *(New!)*** | `H26` / `H37` | Combined shared-cache multi-take architecture |
+
+* **Primary Metrics:** Wall time, peak VRAM & host RAM, `AB_PQ`, `PraatHNR`, `F0Jit_c`, `shimmer`, `CombPk`, `StCorrM`, `BW95`, `Click`, **Zwicker Roughness/Sharpness**, **NISQA** & **DNSMOS (`SIG/BAK`)**, **WER/CER**, **40 Hz click ratio**, `Sync0`, `Vid PSNR/Lap`, and human blind A/B check.
 * **Gate:** Must improve harmonic strata (`F0Jit`, `HNR`, `CombPk`, `StCorrM`) **without** breaking `action_blade_rain` (`ΔAB_PQ ≥ -0.15`), without drifting video, and at a strict Pareto win in wall time vs `PostVideoAudioPass`.
 
 ---
