@@ -24,6 +24,11 @@
 
 ---
 
+## Saving
+
+Since December 31, 2026 the scripts in `code/` save with the signed **MAI Video Out** and **MAI Audio Out** nodes from [ComfyUI-MAINodes](https://github.com/matlowai/ComfyUI-MAINodes) v1.2.24 or later, which mark
+each file as AI-generated ([why](https://github.com/matlowai/ComfyUI-MAINodes/blob/main/docs/CALIFORNIA_AI_DISCLOSURE.md)). Runs before that date used ComfyUI's own save nodes and are not signed. Only the save nodes changed; the FLAC is encoded the same way.
+
 ## Repository Map
 
 ```text

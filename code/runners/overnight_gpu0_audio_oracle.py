@@ -299,9 +299,9 @@ def build_wf(prompt_text: str, seed: int, arm: dict, prefix: str, *, probe_sol: 
 
     wf["32"] = {"class_type": "VAEDecodeAudio", "inputs": {"samples": audio_latent_ref, "vae": ["4", 0]}}
     # Save RAW pre-AAC lossless FLAC directly from VAEDecodeAudio!
-    wf["33"] = {"class_type": "SaveAudio", "inputs": {"audio": ["32", 0], "filename_prefix": f"{prefix}_lossless"}}
+    wf["33"] = {"class_type": "MAIAudioOut", "inputs": {"format": "flac", "audio": ["32", 0], "filename_prefix": f"{prefix}_lossless"}}
     wf["40"] = {"class_type": "CreateVideo", "inputs": {"images": ["31", 0], "audio": ["32", 0], "fps": 24}}
-    wf["41"] = {"class_type": "SaveVideo", "inputs": {"video": ["40", 0], "filename_prefix": prefix, "format": "auto", "codec": "auto"}}
+    wf["41"] = {"class_type": "MAIVideoOutVideo", "inputs": {"video": ["40", 0], "filename_prefix": prefix, "format": "auto", "codec": "auto"}}
     return wf
 
 

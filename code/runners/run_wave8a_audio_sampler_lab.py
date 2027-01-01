@@ -195,7 +195,7 @@ def build_wf(prompt_text: str, arm: dict, prefix: str) -> dict:
     wf["31"] = {"class_type": "VAEDecode", "inputs": {"samples": final_latent, "vae": ["3", 0]}}
     wf["32"] = {"class_type": "VAEDecodeAudio", "inputs": {"samples": final_latent, "vae": ["4", 0]}}
     wf["40"] = {"class_type": "CreateVideo", "inputs": {"images": ["31", 0], "audio": ["32", 0], "fps": 24}}
-    wf["41"] = {"class_type": "SaveVideo", "inputs": {"video": ["40", 0], "filename_prefix": prefix, "format": "auto", "codec": "auto"}}
+    wf["41"] = {"class_type": "MAIVideoOutVideo", "inputs": {"video": ["40", 0], "filename_prefix": prefix, "format": "auto", "codec": "auto"}}
     return wf
 
 

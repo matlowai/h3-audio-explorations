@@ -257,7 +257,7 @@ def build_ps_4shot_wf(prompt: str, seed: int, denoise_t: float, raw_dir: Path, s
         "32": {"class_type": "VAEDecodeAudio", "inputs": {"samples": ["30", 0], "vae": ["4", 0]}},
         "33": {"class_type": "H3SaveRawFrames", "inputs": {"images": ["31", 0], "out_dir": str(raw_dir), "stem": f"{stem}_P0", "frame_indices": "24,54,84"}},
         "34": {"class_type": "CreateVideo", "inputs": {"images": ["33", 0], "audio": ["32", 0], "fps": 24}},
-        "35": {"class_type": "SaveVideo", "inputs": {"video": ["34", 0], "filename_prefix": f"{prefix}/{stem}_P0", "format": "auto", "codec": "auto"}},
+        "35": {"class_type": "MAIVideoOutVideo", "inputs": {"video": ["34", 0], "filename_prefix": f"{prefix}/{stem}_P0", "format": "auto", "codec": "auto"}},
         "50": {"class_type": "pi-Flow Scheduler", "inputs": {"model": ["18", 0], "steps": 2, "min_raw_t": 0.0, "max_raw_t": float(denoise_t), "final_step_size_scale": 0.5}},
     }
 
@@ -277,7 +277,7 @@ def build_ps_4shot_wf(prompt: str, seed: int, denoise_t: float, raw_dir: Path, s
         wf[str(base + 6)] = {"class_type": "H3ImageSpatialShift", "inputs": {"images": [str(base + 5), 0], "dy_px": -dy, "dx_px": -dx}}
         wf[str(base + 7)] = {"class_type": "H3SaveRawFrames", "inputs": {"images": [str(base + 6), 0], "out_dir": str(raw_dir), "stem": f"{stem}_{tag}", "frame_indices": "24,54,84"}}
         wf[str(base + 8)] = {"class_type": "CreateVideo", "inputs": {"images": [str(base + 7), 0], "audio": ["32", 0], "fps": 24}}
-        wf[str(base + 9)] = {"class_type": "SaveVideo", "inputs": {"video": [str(base + 8), 0], "filename_prefix": f"{prefix}/{stem}_{tag}", "format": "auto", "codec": "auto"}}
+        wf[str(base + 9)] = {"class_type": "MAIVideoOutVideo", "inputs": {"video": [str(base + 8), 0], "filename_prefix": f"{prefix}/{stem}_{tag}", "format": "auto", "codec": "auto"}}
     return wf
 
 
@@ -592,9 +592,9 @@ def build_base_start_to_pih3_wf(prompt: str, seed: int, base_steps: int, base_to
         }}
         wf["32"] = {"class_type": "VAEDecodeAudio", "inputs": {"samples": ["65", 0], "vae": ["4", 0]}}
 
-    wf["40"] = {"class_type": "SaveAudio", "inputs": {"audio": ["32", 0], "filename_prefix": f"{prefix}_lossless"}}
+    wf["40"] = {"class_type": "MAIAudioOut", "inputs": {"format": "flac", "audio": ["32", 0], "filename_prefix": f"{prefix}_lossless"}}
     wf["41"] = {"class_type": "CreateVideo", "inputs": {"images": ["31", 0], "audio": ["32", 0], "fps": 24}}
-    wf["42"] = {"class_type": "SaveVideo", "inputs": {"video": ["41", 0], "filename_prefix": prefix, "format": "auto", "codec": "auto"}}
+    wf["42"] = {"class_type": "MAIVideoOutVideo", "inputs": {"video": ["41", 0], "filename_prefix": prefix, "format": "auto", "codec": "auto"}}
     return wf
 
 
@@ -830,9 +830,9 @@ def run_phase4_slim_adapters(res: dict):
                         "30": {"class_type": "SamplerCustomAdvanced", "inputs": {"noise": ["21", 0], "guider": ["22", 0], "sampler": ["20", 0], "sigmas": ["23", 0], "latent_image": ["10", 1]}},
                         "31": {"class_type": "DWD Decode", "inputs": {"samples": ["30", 0]}},
                         "32": {"class_type": "VAEDecodeAudio", "inputs": {"samples": ["30", 0], "vae": ["4", 0]}},
-                        "40": {"class_type": "SaveAudio", "inputs": {"audio": ["32", 0], "filename_prefix": f"v3_p4/{k}_lossless"}},
+                        "40": {"class_type": "MAIAudioOut", "inputs": {"format": "flac", "audio": ["32", 0], "filename_prefix": f"v3_p4/{k}_lossless"}},
                         "41": {"class_type": "CreateVideo", "inputs": {"images": ["31", 0], "audio": ["32", 0], "fps": 24}},
-                        "42": {"class_type": "SaveVideo", "inputs": {"video": ["41", 0], "filename_prefix": f"v3_p4/{k}", "format": "auto", "codec": "auto"}},
+                        "42": {"class_type": "MAIVideoOutVideo", "inputs": {"video": ["41", 0], "filename_prefix": f"v3_p4/{k}", "format": "auto", "codec": "auto"}},
                     }
                     ws, es = mr.submit_and_wait(url, wf, timeout_s=600)
                     dm, df = pdir / f"{k}.mp4", pdir / f"{k}.flac"
@@ -985,11 +985,11 @@ def run_phase5_audio_mfsr(res: dict):
                     "40": {"class_type": "VAEDecodeAudio", "inputs": {"samples": ["35", 0], "vae": ["4", 0]}},
                     "41": {"class_type": "VAEDecodeAudio", "inputs": {"samples": ["36", 0], "vae": ["4", 0]}},
                     "42": {"class_type": "VAEDecodeAudio", "inputs": {"samples": ["37", 0], "vae": ["4", 0]}},
-                    "50": {"class_type": "SaveAudio", "inputs": {"audio": ["40", 0], "filename_prefix": f"v3_p5/{sname}_single"}},
-                    "51": {"class_type": "SaveAudio", "inputs": {"audio": ["41", 0], "filename_prefix": f"v3_p5/{sname}_m1"}},
-                    "52": {"class_type": "SaveAudio", "inputs": {"audio": ["42", 0], "filename_prefix": f"v3_p5/{sname}_m2"}},
+                    "50": {"class_type": "MAIAudioOut", "inputs": {"format": "flac", "audio": ["40", 0], "filename_prefix": f"v3_p5/{sname}_single"}},
+                    "51": {"class_type": "MAIAudioOut", "inputs": {"format": "flac", "audio": ["41", 0], "filename_prefix": f"v3_p5/{sname}_m1"}},
+                    "52": {"class_type": "MAIAudioOut", "inputs": {"format": "flac", "audio": ["42", 0], "filename_prefix": f"v3_p5/{sname}_m2"}},
                     "55": {"class_type": "CreateVideo", "inputs": {"images": ["31", 0], "audio": ["40", 0], "fps": 24}},
-                    "56": {"class_type": "SaveVideo", "inputs": {"video": ["55", 0], "filename_prefix": f"v3_p5/{sname}_vid", "format": "auto", "codec": "auto"}},
+                    "56": {"class_type": "MAIVideoOutVideo", "inputs": {"video": ["55", 0], "filename_prefix": f"v3_p5/{sname}_vid", "format": "auto", "codec": "auto"}},
                 }
                 mr.submit_and_wait(url, wf, timeout_s=600)
                 f_sing = pdir / f"{sname}_single.flac"

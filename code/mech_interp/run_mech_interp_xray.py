@@ -241,9 +241,9 @@ def build_wf(prompt: str, arm: dict, seed: int, media_prefix: str, xray_prefix: 
         "sigmas": ["23", 0], "latent_image": ["10", 1],
     }}
     wf["32"] = {"class_type": "VAEDecodeAudio", "inputs": {"samples": ["30", 0], "vae": ["4", 0]}}
-    wf["40"] = {"class_type": "SaveAudio", "inputs": {"audio": ["32", 0], "filename_prefix": f"{media_prefix}_lossless"}}
+    wf["40"] = {"class_type": "MAIAudioOut", "inputs": {"format": "flac", "audio": ["32", 0], "filename_prefix": f"{media_prefix}_lossless"}}
     wf["41"] = {"class_type": "CreateVideo", "inputs": {"images": ["31", 0], "audio": ["32", 0], "fps": 24}}
-    wf["42"] = {"class_type": "SaveVideo", "inputs": {"video": ["41", 0], "filename_prefix": media_prefix, "format": "auto", "codec": "auto"}}
+    wf["42"] = {"class_type": "MAIVideoOutVideo", "inputs": {"video": ["41", 0], "filename_prefix": media_prefix, "format": "auto", "codec": "auto"}}
     return wf
 
 

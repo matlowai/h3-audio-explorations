@@ -166,9 +166,9 @@ def build_arm_wf(arm: dict, prefix: str) -> dict:
     build_base_loaders_and_draft(wf)
 
     if arm["mode"] == "draft_only":
-        wf["40"] = {"class_type": "SaveAudio", "inputs": {"audio": ["17", 0], "filename_prefix": f"{prefix}_lossless"}}
+        wf["40"] = {"class_type": "MAIAudioOut", "inputs": {"format": "flac", "audio": ["17", 0], "filename_prefix": f"{prefix}_lossless"}}
         wf["41"] = {"class_type": "CreateVideo", "inputs": {"images": ["16", 0], "audio": ["17", 0], "fps": 24}}
-        wf["42"] = {"class_type": "SaveVideo", "inputs": {"video": ["41", 0], "filename_prefix": prefix, "format": "auto", "codec": "auto"}}
+        wf["42"] = {"class_type": "MAIVideoOutVideo", "inputs": {"video": ["41", 0], "filename_prefix": prefix, "format": "auto", "codec": "auto"}}
         return wf
 
     # Target 720p conditioning (same prompt, 1280x704x124)
@@ -262,9 +262,9 @@ def build_arm_wf(arm: dict, prefix: str) -> dict:
         wf["31"] = {"class_type": "VAEDecode", "inputs": {"samples": ["30", 0], "vae": ["3", 0]}}
 
     # Use Pass 1's pure Base-20 lossless audio directly (zero VAE round-trip degradation)!
-    wf["40"] = {"class_type": "SaveAudio", "inputs": {"audio": ["17", 0], "filename_prefix": f"{prefix}_lossless"}}
+    wf["40"] = {"class_type": "MAIAudioOut", "inputs": {"format": "flac", "audio": ["17", 0], "filename_prefix": f"{prefix}_lossless"}}
     wf["41"] = {"class_type": "CreateVideo", "inputs": {"images": ["31", 0], "audio": ["17", 0], "fps": 24}}
-    wf["42"] = {"class_type": "SaveVideo", "inputs": {"video": ["41", 0], "filename_prefix": prefix, "format": "auto", "codec": "auto"}}
+    wf["42"] = {"class_type": "MAIVideoOutVideo", "inputs": {"video": ["41", 0], "filename_prefix": prefix, "format": "auto", "codec": "auto"}}
     return wf
 
 
